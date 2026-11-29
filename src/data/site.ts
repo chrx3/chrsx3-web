@@ -46,7 +46,7 @@ import m3Progress from '../assets/shots/m3/progress-dark.jpg'
    respaldo, que conviene refrescar de vez en cuando. */
 const releasesPage = 'https://github.com/chrx3/atic/releases/latest'
 const aticFallback = {
-  tag: 'v0.5.6',
+  tag: 'v0.7.9',
   windows: releasesPage,
   windowsTag: undefined as string | undefined,
   mac: releasesPage,
