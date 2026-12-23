@@ -109,6 +109,28 @@ const workEn: Record<string, ProjectText> = {
       'Shortcuts in the expanded island',
     ],
   },
+  vlad: {
+    tag: 'Mac app',
+    line: 'A glass island in the Mac’s notch that keeps everything you copy: texts, images, links and files.',
+    detail:
+      'It pulls off the notch like a drop and floats wherever you leave it. Free and open source, under the MIT license. Mac only, on macOS 26 or later with Apple Silicon.',
+    role: 'Author',
+    cta: 'Meet Vlad',
+    shotNote: 'Vlad docked in the notch · public repository · MIT',
+    highlights: [
+      'One shortcut opens it: type to search, choose with the arrows and it’s back on your clipboard.',
+      'It uses macOS Liquid Glass and moves like a liquid when it docks and pulls away.',
+      'Written in Blood, a new and still experimental language. The app weighs 3 MB.',
+    ],
+    gallery: ['Off the notch, floating over the desktop', 'Preview of a copied image'],
+    features: [
+      { title: 'History', body: 'Keeps texts, images, links and files with no limit, and deletes nothing unless you ask.' },
+      { title: 'Search', body: 'Filters as you type, ignoring accents and capitals.' },
+      { title: 'Drag', body: 'Take any card to a terminal, a chat or the Finder.' },
+      { title: 'Text in images', body: 'Copies the text that appears in a screenshot or a photo.' },
+      { title: 'Privacy', body: 'Everything stays on your Mac. What a password manager marks as secret is not kept, and you can ignore the apps you choose.' },
+    ],
+  },
   'gpui-m3': {
     tag: 'Open source library',
     cta: 'View on GitHub',

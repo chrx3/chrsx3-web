@@ -9,6 +9,7 @@ import hminova from '../assets/shots/hminova.jpg'
 import katemi from '../assets/shots/katemi.jpg'
 import pedi from '../assets/shots/pedi.jpg'
 import petfloat from '../assets/shots/petfloat.jpg'
+import vlad from '../assets/shots/vlad.jpg'
 
 import aticTop from '../assets/shots/reel/atic-code.png'
 import cuantosaleTop from '../assets/shots/reel/cuantosale.jpg'
@@ -17,6 +18,7 @@ import hminovaTop from '../assets/shots/reel/hminova.jpg'
 import katemiTop from '../assets/shots/reel/katemi.jpg'
 import pediTop from '../assets/shots/reel/pedi.jpg'
 import petfloatTop from '../assets/shots/reel/petfloat.jpg'
+import vladTop from '../assets/shots/reel/vlad.jpg'
 
 /* Capturas de la pill actual (GPUI). Las de la versión anterior en Tauri
    (tira, pizarra, marca) ya no se usan: no muestran la app que se descarga. */
@@ -37,6 +39,9 @@ import m3Buttons from '../assets/shots/m3/buttons-dark.jpg'
 import m3Shapes from '../assets/shots/m3/shapes-dark.jpg'
 import m3Selection from '../assets/shots/m3/selection-light.jpg'
 import m3Progress from '../assets/shots/m3/progress-dark.jpg'
+
+import vladFlotando from '../assets/shots/vlad/flotando.jpg'
+import vladVista from '../assets/shots/vlad/vista-previa.jpg'
 
 /* Atic se publica en GitHub Releases, así que la ficha no escribe la versión ni
    los enlaces a mano: los resuelve de los últimos releases en cada build. No
@@ -220,6 +225,40 @@ export const work = [
       { src: androidReunion, caption: 'Resumen de una reunión grabada en el celular' },
       { src: androidPanel, caption: 'El celular usado como panel táctil del PC' },
       { src: androidAtajos, caption: 'Atajos en la isla abierta' },
+    ],
+  },
+  {
+    slug: 'vlad',
+    name: 'Vlad',
+    tag: 'App para Mac',
+    host: 'vlad.chrsx3.com',
+    url: 'https://vlad.chrsx3.com',
+    shot: vlad,
+    shotTop: vladTop,
+    line: 'Una isla de vidrio en el notch del Mac que guarda todo lo que copias: textos, imágenes, enlaces y archivos.',
+    detail:
+      'Se despega del notch como una gota y flota donde la dejes. Es gratis y de código abierto, con licencia MIT. Funciona solo en Mac, con macOS 26 o posterior y Apple Silicon.',
+    year: '2026',
+    role: 'Autor',
+    stack: ['Blood', 'Objective-C', 'AppKit'],
+    cta: 'Conocer Vlad',
+    downloads: [{ label: 'Descargar para macOS', url: 'https://github.com/chrx3/vlad/releases/latest/download/Vlad.dmg' }],
+    shotNote: 'Vlad acoplado al notch · repositorio público · MIT',
+    highlights: [
+      'Se abre con un atajo: escribes para buscar, eliges con las flechas y vuelve al portapapeles.',
+      'Usa el Liquid Glass de macOS y se mueve como un líquido al acoplarse y al despegarse.',
+      'Escrito en Blood, un lenguaje nuevo y todavía experimental. La app pesa 3 MB.',
+    ],
+    gallery: [
+      { src: vladFlotando, caption: 'Despegado del notch, flotando sobre el escritorio' },
+      { src: vladVista, caption: 'Vista previa de una imagen copiada' },
+    ],
+    features: [
+      { title: 'Historial', body: 'Guarda textos, imágenes, enlaces y archivos sin límite, y no borra nada si no lo pides.' },
+      { title: 'Búsqueda', body: 'Filtra mientras escribes, sin fijarse en tildes ni mayúsculas.' },
+      { title: 'Arrastrar', body: 'Cualquier tarjeta se puede llevar a una terminal, un chat o el Finder.' },
+      { title: 'Texto en imágenes', body: 'Copia el texto que aparece en una captura o una foto.' },
+      { title: 'Privacidad', body: 'Todo queda en tu Mac. Lo que un gestor de contraseñas marca como secreto no se guarda, y puedes ignorar las apps que elijas.' },
     ],
   },
   {
