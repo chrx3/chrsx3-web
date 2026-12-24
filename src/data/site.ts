@@ -42,6 +42,8 @@ import m3Progress from '../assets/shots/m3/progress-dark.jpg'
 
 import vladFlotando from '../assets/shots/vlad/flotando.jpg'
 import vladVista from '../assets/shots/vlad/vista-previa.jpg'
+import vladBuscador from '../assets/shots/vlad/buscador.jpg'
+import vladConvertir from '../assets/shots/vlad/convertir.jpg'
 
 /* Atic se publica en GitHub Releases, así que la ficha no escribe la versión ni
    los enlaces a mano: los resuelve de los últimos releases en cada build. No
@@ -247,17 +249,21 @@ export const work = [
     highlights: [
       'Se abre con un atajo: escribes para buscar, eliges con las flechas y vuelve al portapapeles.',
       'Usa el Liquid Glass de macOS y se mueve como un líquido al acoplarse y al despegarse.',
-      'Escrito en Blood, un lenguaje nuevo y todavía experimental. La app pesa 3 MB.',
+      'Escrito en Blood, un lenguaje nuevo y todavía experimental. La app pesa menos de 4 MB.',
     ],
     gallery: [
       { src: vladFlotando, caption: 'Despegado del notch, flotando sobre el escritorio' },
       { src: vladVista, caption: 'Vista previa de una imagen copiada' },
+      { src: vladBuscador, caption: 'Buscar archivos del Mac desde la isla' },
+      { src: vladConvertir, caption: 'Elegir el formato para convertir una imagen' },
     ],
     features: [
       { title: 'Historial', body: 'Guarda textos, imágenes, enlaces y archivos sin límite, y no borra nada si no lo pides.' },
-      { title: 'Búsqueda', body: 'Filtra mientras escribes, sin fijarse en tildes ni mayúsculas.' },
+      { title: 'Búsqueda', body: 'Filtra lo copiado mientras escribes, y encuentra también las apps, carpetas y archivos de tu Mac.' },
       { title: 'Arrastrar', body: 'Cualquier tarjeta se puede llevar a una terminal, un chat o el Finder.' },
+      { title: 'Convertir', body: 'Sueltas un archivo en la isla y eliges otro formato: imágenes, documentos, PDF, tablas, audio y video.' },
       { title: 'Texto en imágenes', body: 'Copia el texto que aparece en una captura o una foto.' },
+      { title: 'Apariencia', body: 'Cambias el color, el vidrio, el tamaño del texto y el movimiento. En inglés o en español.' },
       { title: 'Privacidad', body: 'Todo queda en tu Mac. Lo que un gestor de contraseñas marca como secreto no se guarda, y puedes ignorar las apps que elijas.' },
     ],
   },
