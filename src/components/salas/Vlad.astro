@@ -1,0 +1,82 @@
+---
+/* Sala de Vlad: la sangre sube desde la sala de arriba y la isla guarda lo que se copia en la página. */
+import Copia from '../Copia.astro'
+import { Picture } from 'astro:assets'
+import Icono from '../Icono.astro'
+import tinta from '../../assets/vlad/ink.webp'
+import type { Project } from '../../data/site'
+import { pathFor, type Lang, type UI } from '../../i18n/ui'
+const { t, p, lang } = Astro.props as { t: UI['home']['vlad']; p: Project; lang: Lang }
+const ext = { target: '_blank', rel: 'noopener' }
+const fotos = (p.gallery ?? []).slice(0, 3)
+---
+<section class="sala" id="vlad" data-sala="vlad" data-nombre="Vlad" aria-labelledby="h-vlad" style={`--tinta-vlad:url(${tinta.src})`}>
+  <div class="escena" id="vlad-escena">
+    <div class="muesca" aria-hidden="true"></div>
+    <svg class="cuello" aria-hidden="true"><path /></svg>
+    <div class="vidrio" id="vlad-isla" role="group" aria-label={t.isla} data-suelta={t.suelta} data-pega={t.pega} data-otra={t.otra}>
+      <div class="asa" title={t.despega}>
+        <strong>{t.isla}</strong>
+        <button type="button" class="b" id="vlad-despega">{t.suelta}</button>
+      </div>
+      <ul id="vlad-cosas"></ul>
+      <p class="vacio" id="vlad-vacio">{t.vacio}</p>
+      <p class="privado">{t.privado}</p>
+    </div>
+  </div>
+  <div class="dos">
+    <h2 id="h-vlad" data-piso="letras">Vlad</h2>
+    <div>
+      <p class="lede">{t.lede}</p>
+      <Copia texto={p.install!} copiar={t.copiar} />
+      <div class="fila">
+        {p.downloads?.map((d) => <a class="b b-llena" href={d.url} {...ext}><Icono n="bajar" />{d.label}</a>)}
+        <a class="b b-linea" href={p.url} {...ext}>{t.sitio}</a>
+        <a class="b b-linea" href={pathFor(lang, `/trabajo/${p.slug}/`)}>{t.ficha}</a>
+      </div>
+      <p class="suave">{t.datos}</p>
+    </div>
+  </div>
+  <div class="fotos">
+    {fotos.map((f, i) => (
+      <figure data-piso={i === 0 ? '' : undefined}><Picture src={f.src} formats={['avif']} fallbackFormat="webp" widths={[640, 1100, 1600]} sizes={i === 0 ? '(min-width: 900px) 62vw, 100vw' : '(min-width: 900px) 32vw, 100vw'} alt={f.caption} loading="lazy" /><figcaption>{f.caption}</figcaption></figure>
+    ))}
+  </div>
+</section>
+<style>
+  .sala { padding-top: 0; }
+  .escena { position: relative; margin: 0 calc(var(--margen) * -1); min-height: max(37rem, 44vw); margin-bottom: -2px; padding: 0 var(--margen) 4rem; background: linear-gradient(#0000 88%, var(--fondo) 99%), var(--tinta-vlad) 50% 0 / max(100%, 74rem) 100% no-repeat, #ffb668; background-blend-mode: normal, multiply, normal; }
+  /* El alto cae en medio píxel y la última fila dejaba ver el naranjo del fondo */
+  .escena::before { content: ''; position: absolute; inset: auto 0 -1px; height: 4px; background: var(--fondo); }
+  :global([data-theme='dark']) .escena { background-color: #3b1a05; }
+  .muesca { position: absolute; z-index: 2; top: 0; left: 50%; width: 14rem; height: 2.2rem; transform: translateX(-50%); border-radius: 0 0 1.1rem 1.1rem; background: #000; }
+  .cuello { position: absolute; z-index: 1; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; max-width: none; }
+  .cuello path { fill: #000; }
+  .vidrio { position: relative; z-index: 3; display: flex; flex-direction: column; width: min(100%, 46rem); height: 26rem; margin: 0 auto; padding: 2.4rem 1rem 1rem; border-radius: 0 0 2rem 2rem; background: linear-gradient(#000 2.4rem, #0a0001d9 5.500rem, #1c0204b8); -webkit-backdrop-filter: blur(22px) saturate(1.7); backdrop-filter: blur(22px) saturate(1.7); box-shadow: inset 0 0 0 1px #ff8a7d38, 0 30px 60px -10px #1a0002a8; transition: border-radius var(--normal); }
+  .vidrio.suelto { border-radius: 2rem; background: linear-gradient(#0a0001d0, #1c0204b0); }
+  .asa { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .2rem .2rem .7rem .7rem; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  .asa:active { cursor: grabbing; }
+  .asa .b { min-height: 2.75rem; padding: .4rem 1.1rem; background: #ffffff1f; font-size: .95rem; }
+  .asa .b:hover { background: #ffffff38; }
+  ul { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 7.600rem; gap: .6rem; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #ffffff50 #0000; }
+  ul :global(button) { display: flex; flex-direction: column; justify-content: space-between; width: 100%; height: 100%; padding: .8rem .9rem; border-radius: 1.1rem; background: #ffffff1a; text-align: left; animation: gotea var(--rapido); transition: background-color .2s, border-radius var(--rapido); }
+  ul :global(button:hover) { background: #ffffff30; border-radius: .8rem; }
+  ul :global(span) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; font-size: .97rem; line-height: 1.35; }
+  ul :global(small) { color: #f3c1ba; font-size: .82rem; }
+  ul :global(i) { height: 2.6rem; border-radius: .6rem; box-shadow: inset 0 0 0 1px #ffffff40; }
+  @keyframes gotea { from { transform: translateY(-3rem) scale(.7, 1.3); opacity: 0; } }
+  .vacio { position: absolute; inset: 6rem 1rem 4rem; display: grid; place-items: center; text-align: center; font: 780 clamp(1.5rem, 3vw, 2.3rem)/1.15 var(--titular); pointer-events: none; }
+  .privado { padding: .8rem .7rem .1rem; font-size: .9rem; color: #f3c1ba; }
+  .dos { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 3rem; align-items: end; padding-top: 2rem; }
+  h2 { font-size: clamp(5rem, 17vw, 15rem); line-height: .8; }
+  #vlad :global(.copia) { margin: 1.8rem 0 1rem; }
+  .dos .fila { margin-bottom: 1.2rem; }
+  .fotos { display: grid; grid-template-columns: 2fr 1fr; gap: 1.2rem; margin-top: var(--aire); }
+  .fotos figure:first-child { grid-row: 1 / 3; }
+  .fotos :global(img) { width: 100%; border-radius: 16px; }
+  figcaption { margin-top: .6rem; color: var(--suave); font-size: .97rem; }
+  @media (max-width: 899px) { .dos, .fotos { grid-template-columns: minmax(0, 1fr); } .fotos figure:first-child { grid-row: auto; } ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .escena { min-height: 34rem; } }
+</style>
+<script>
+  import '../../scripts/vlad'
+</script>

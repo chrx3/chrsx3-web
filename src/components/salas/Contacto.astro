@@ -1,0 +1,31 @@
+---
+/* La misma isla de la portada, vista por detrás: portada.ts trae aquí su lienzo. */
+import Copia from '../Copia.astro'
+import Letras from '../Letras.astro'
+import { meta } from '../../data/site'
+import type { UI } from '../../i18n/ui'
+const { t, asunto, nombre } = Astro.props as { t: UI['home']['contacto']; asunto: string; nombre: string }
+---
+<section class="orilla" id="contacto" data-orilla data-sala="mar" data-nombre={nombre} aria-labelledby="h-contacto">
+  <h2 id="h-contacto" data-letras><Letras trozos={t.h2} /></h2>
+  <div class="hueco" data-hueco></div>
+  <div class="dice">
+    <p>{t.texto}</p>
+    <div class="fila">
+      <a class="b b-llena" href={`mailto:${meta.email}?subject=${encodeURIComponent(asunto)}`}>{t.escribir}</a>
+      <Copia texto={meta.email} copiar={t.copiar} />
+    </div>
+  </div>
+</section>
+<style>
+  .orilla { position: relative; isolation: isolate; display: flex; flex-direction: column; min-height: min(34rem, 100svh); padding: clamp(4.500rem, 9vw, 7rem) var(--margen) 3rem; overflow: clip; }
+  .orilla.con-isla { min-height: min(100svh, 72rem); }
+  .orilla :global(canvas) { position: absolute; z-index: -1; inset: 0 auto auto 0; max-width: none; image-rendering: pixelated; touch-action: pan-y; cursor: grab; }
+  h2 { align-self: flex-start; font-size: clamp(2.900rem, min(7.600vw, 13.400vh), 8rem); font-weight: 880; letter-spacing: 0; pointer-events: none; }
+  h2 :global(.letra) { margin-right: -.022em; }
+  .hueco { flex: 1; min-height: 3rem; pointer-events: none; }
+  .dice { max-width: 34rem; }
+  .dice p { font-size: clamp(1.100rem, 1.400vw, 1.350rem); font-weight: 520; line-height: 1.4; margin-bottom: 1.300rem; text-shadow: 0 0 .2em var(--fondo), 0 0 .4em var(--fondo), 0 0 .7em var(--fondo), 0 0 1em var(--fondo); }
+  #contacto :global(.copia) { background: color-mix(in oklab, var(--tinta) 12%, var(--fondo)); }
+  @media (max-width: 759px) { h2 { font-size: clamp(2.700rem, 13.400vw, 4.800rem); } .con-isla .hueco { min-height: 21rem; } .dice .b { flex: 1 1 100%; } }
+</style>

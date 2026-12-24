@@ -12,9 +12,7 @@ type ProjectText = Partial<
   videoLabel?: string
 }
 
-type ToolText = Partial<Pick<Tool, 'name' | 'key' | 'body' | 'caption' | 'alt'>> & {
-  steps?: { text: string; label?: string }[]
-}
+type ToolText = Pick<Tool, 'name' | 'body'> & { alt?: string }
 
 const metaEn = {
   city: 'Santiago, Chile',
@@ -26,7 +24,7 @@ const workEn: Record<string, ProjectText> = {
   atic: {
     line: 'A local-first desktop toolbox in a floating pill: agents, meetings, dictation, screenshots and more — no hunting for a window.',
     detail:
-      'Pure Rust with GPUI, for Windows and macOS. It lives in a floating pill (in the notch, on a Mac) and behind global shortcuts. Audio is recorded on your machine and Whisper transcribes it locally. MIT license.',
+      'Pure Rust with GPUI, for Windows and macOS. It lives in a floating pill (in the notch or the menu bar, on a Mac) and behind global shortcuts. Audio is recorded on your machine and Whisper transcribes it locally. MIT license.',
     role: 'Author',
     cta: 'View on GitHub',
     shotNote: `Atic Code · public repository · ${aticVersion} · MIT`,
@@ -47,12 +45,17 @@ const workEn: Record<string, ProjectText> = {
       'Phone: your phone’s notifications on the PC',
       'Today’s tasks, in the Texts panel',
       'App launcher',
+      'System: volume, brightness and quick actions',
       'Settings',
     ],
     features: [
       {
         title: 'Agents and Atic Code',
-        body: 'Claude Code, Codex, Cursor and OpenCode in a console with a real interface. Atic Code adds a workspace with folders, panes, changes and a web preview. Atic doesn’t sign you in: it uses the CLI you’re already logged into.',
+        body: 'Claude Code, Codex, Cursor and OpenCode in a console with a real interface. Atic Code adds a workspace with folders, panes, changes and a web preview. Agents can use Atic’s tools, and Atic doesn’t sign you in: it uses the CLI you’re already logged into.',
+      },
+      {
+        title: 'My computers',
+        body: 'See and control your other linked computers. One mouse and one keyboard cross from screen to screen, and the clipboard is shared.',
       },
       {
         title: 'Meetings',
@@ -80,7 +83,7 @@ const workEn: Record<string, ProjectText> = {
       },
       {
         title: 'Apps',
-        body: 'A Spotlight-style launcher, with a calculator and emoji.',
+        body: 'A Spotlight-style launcher, with a calculator, emoji, system settings and, on a Mac, your files.',
       },
     ],
   },
@@ -104,14 +107,19 @@ const workEn: Record<string, ProjectText> = {
     videoLabel: 'Atic for Android trailer',
     gallery: [
       'A PC agent asking for permission from the island',
+      'A purchase printed out of the camera',
+      'Earbud battery when they connect',
+      'Shortcuts in the expanded island',
+      'Asking for something out loud',
       'Summary of a meeting recorded on the phone',
       'The phone used as a touchpad for the PC',
-      'Shortcuts in the expanded island',
+      'A fortune cookie for the wait',
+      'Island themes',
     ],
   },
   vlad: {
     tag: 'Mac app',
-    line: 'A glass island in the Mac’s notch that keeps everything you copy: texts, images, links and files.',
+    line: 'A glass island in the Mac’s notch that keeps everything you copy: texts, images, links, colors and files.',
     detail:
       'It pulls off the notch like a drop and floats wherever you leave it. Free and open source, under the MIT license. Mac only, on macOS 26 or later with Apple Silicon.',
     role: 'Author',
@@ -120,12 +128,14 @@ const workEn: Record<string, ProjectText> = {
     highlights: [
       'One shortcut opens it: type to search, choose with the arrows and it’s back on your clipboard.',
       'It uses macOS Liquid Glass and moves like a liquid when it docks and pulls away.',
-      'Written in Blood, a new and still experimental language. The app weighs under 4 MB.',
+      'Written in Blood, a new and still experimental language. The app weighs under 6 MB.',
     ],
-    gallery: ['Off the notch, floating over the desktop', 'Preview of a copied image', 'Finding files on the Mac from the island', 'Choosing a format to convert an image'],
+    gallery: ['Off the notch, floating over the desktop', 'The launcher: apps, documents, copies and the web', 'Finding files on the Mac from the island', 'Preview of a copied image', 'Choosing a format to convert an image'],
     features: [
       { title: 'History', body: 'Keeps texts, images, links and files with no limit, and deletes nothing unless you ask.' },
       { title: 'Search', body: 'Filters what you copied as you type, and finds the apps, folders and files on your Mac too.' },
+      { title: 'Launcher', body: 'Option + Space opens apps, files, copies, calculations and the web from a single field.' },
+      { title: 'Screenshots', body: 'Capture the screen, or only the text on it, and it stays in the history.' },
       { title: 'Drag', body: 'Take any card to a terminal, a chat or the Finder.' },
       { title: 'Convert', body: 'Drop a file on the island and choose another format: images, documents, PDF, tables, audio and video.' },
       { title: 'Text in images', body: 'Copies the text that appears in a screenshot or a photo.' },
@@ -203,78 +213,30 @@ const workEn: Record<string, ProjectText> = {
   },
   'pet-float': {
     tag: 'Published app',
-    line: 'A pixel cat that lives floating over your screen, on top of whatever app you’re using. The same one that walks on the home page.',
+    line: 'A pet that floats over your phone’s screen, on top of whatever app you’re using. The same one that walks around this site’s home page.',
+    detail: 'The next version is in 3D: the pets and the island on the home page come from its models. It isn’t on Google Play yet; the published one is still 2D.',
+    role: 'Author',
     cta: 'View on Google Play',
+    shotNote: 'The island from the next version, the same one as on the home page',
+    gallery: ['The same island at night', 'The version published on Google Play, in 2D'],
+    highlights: [
+      'Every pet is a voxel model drawn in pixels from any angle.',
+      'The island turns, changes with the seasons and has a night.',
+      'On this site it’s drawn with WebGL, from models exported out of the app.',
+    ],
   },
 }
 
 const toolsEn: Record<string, ToolText> = {
-  agentes: {
-    name: 'Agents',
-    body: 'Claude Code, Codex, Cursor and OpenCode in a console with a real interface, with folders, panes, changes and a web preview. It uses the CLI you’re already logged into.',
-    alt: 'Atic Code with an agent working in a repository',
-  },
-  reuniones: {
-    name: 'Meetings',
-    key: 'Records and transcribes locally',
-    body: 'Mic and system audio on separate tracks, live captions, an editable summary and sending by email. So you don’t have to take notes and listen at the same time.',
-    alt: 'Meetings panel with recordings, transcript and summary',
-    caption: 'Recordings, transcript and summary',
-  },
-  dictado: {
-    name: 'Dictation',
-    key: 'Global shortcut',
-    body: 'One shortcut, you speak, and the text appears where you were typing: Chrome, Word or the agent composer. With local Whisper, the audio never leaves your machine.',
-    caption: 'Three steps, without opening a window',
-    steps: [
-      { text: 'Tap it or hold it, from any app.' },
-      { text: 'You speak. Whisper transcribes on your machine.' },
-      { label: 'text ready', text: 'It’s pasted where you were typing.' },
-    ],
-  },
-  capturas: {
-    name: 'Screenshots',
-    key: 'Window, region or monitor',
-    body: 'To the clipboard and to a floating shelf. Records the screen and, on a Mac, lets you edit and export it. It also copies the text out of an image.',
-    alt: 'Screenshots video: a screen region captured from the pill',
-    caption: 'Screenshots, in use',
-  },
-  pizarra: {
-    name: 'Whiteboard',
-    key: 'Freeze and mark up',
-    body: 'Freeze the screen and mark it up right there, or draw in Flip. What you draw can be sent to an agent.',
-    caption: 'Freeze, mark up and send',
-    steps: [
-      { text: 'Freeze the screen as it is, over any app.' },
-      { text: 'Mark, circle and write on top.' },
-      { label: '→ agent', text: 'What you marked can be sent to an agent.' },
-    ],
-  },
-  celular: {
-    name: 'Phone',
-    body: 'Pair your Android with a QR code: files, notifications, calls, clipboard and each screen on the other device. No accounts, no cloud.',
-    alt: 'Phone notifications shown on the PC',
-    caption: 'Phone notifications on the PC',
-  },
-  textos: {
-    name: 'Clipboard and Texts',
-    key: 'Local history',
-    body: 'A history of text and images that skips anything a password manager marked as ephemeral, plus a separate place for the texts you save yourself.',
-    alt: 'Atic’s Texts panel with today’s task list',
-    caption: 'Today’s tasks, in the Texts panel',
-  },
-  apps: {
-    name: 'Apps',
-    body: 'A Spotlight-style launcher to open apps, with a calculator and emoji.',
-    alt: 'Atic’s app launcher',
-  },
-  ajustes: {
-    name: 'Settings',
-    key: 'Everything configurable',
-    body: 'Shortcuts, visible tools, transcription models and how the pill behaves.',
-    alt: 'Atic’s Settings screen',
-    caption: 'Settings',
-  },
+  agentes: { name: 'Agents', body: 'Claude Code, Codex, Cursor and OpenCode in a console with a real interface, with folders, panes, changes and a web preview. It uses the CLI you’re already logged into.', alt: 'Atic Code with an agent working in a repository' },
+  reuniones: { name: 'Meetings', body: 'Mic and system audio on separate tracks, live captions and a summary you can edit. So you don’t have to take notes and listen at the same time.', alt: 'Meetings panel with recordings, transcript and summary' },
+  dictado: { name: 'Dictation', body: 'Tap it or hold it from any app. With local Whisper, the audio never leaves your machine.' },
+  capturas: { name: 'Screenshots', body: 'Window, region or monitor, to the clipboard and to a floating shelf. It also copies the text out of an image and records the screen.', alt: 'Screenshots video: a screen region captured from the pill' },
+  pizarra: { name: 'Whiteboard', body: 'Freezes the screen as it is and lets you mark it up. What you draw can be sent to an agent.', alt: 'The Whiteboard bar, with arrows, shapes, text and copy' },
+  textos: { name: 'Texts', body: 'The history of what you copy, the texts you save and today’s tasks. It skips anything a password manager marked as ephemeral.', alt: 'Atic’s Texts panel with today’s task list' },
+  celular: { name: 'Phone', body: 'Pair your Android with a QR code: files, notifications, calls, clipboard and each screen on the other device. No accounts, no cloud.', alt: 'Phone notifications shown on the PC' },
+  sistema: { name: 'System', body: 'Volume, brightness, mute and lock in one panel, with what each app is using.', alt: 'System panel with volume, brightness and quick actions' },
+  apps: { name: 'Apps', body: 'A launcher for apps, files and settings, with a calculator and emoji. The one on this page opens with ⌘K.', alt: 'Atic’s app launcher' },
 }
 
 const translateProject = (p: Project): Project => {
@@ -284,22 +246,18 @@ const translateProject = (p: Project): Project => {
   return {
     ...p,
     ...fields,
-    gallery: p.gallery?.map((g, i) => ({ ...g, caption: gallery?.[i] ?? g.caption })),
+    shot: p.shotEn ?? p.shot,
+    gallery: p.gallery?.map((g, i) => ({ ...g, src: g.en ?? g.src, caption: gallery?.[i] ?? g.caption })),
     video: p.video && { ...p.video, label: videoLabel ?? p.video.label },
     downloads: p.downloads?.map((d) => ({ ...d, label: d.label.replace('Descargar para', 'Download for') })),
   }
 }
 
-const translateTool = (tool: Tool): Tool => {
-  const t = toolsEn[tool.id]
-  if (!t) return tool
-  const { steps, ...fields } = t
-  return {
-    ...tool,
-    ...fields,
-    steps: tool.steps?.map((s, i) => ({ ...s, text: steps?.[i]?.text ?? s.text, label: steps?.[i]?.label ?? s.label })),
-  }
-}
+const translateTool = (tool: Tool): Tool => ({
+  ...tool,
+  ...toolsEn[tool.id],
+  atajo: tool.atajo && [tool.atajo[0].replace('Espacio', 'Space'), tool.atajo[1].replace('Espacio', 'Space')],
+})
 
 /** El contenido del sitio en un idioma */
 export function getSite(lang: Lang) {

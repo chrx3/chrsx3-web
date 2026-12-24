@@ -1,0 +1,1539 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-24T23:50:18Z",
+  "title": "Design System: chrsx3.com",
+  "extensions": {
+    "colorMeta": {
+      "base-fondo": {
+        "role": "primary",
+        "displayName": "Base, fondo",
+        "canonical": "#eef2f8",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 258.3)",
+          "oklch(26.4% 0.006 258.3)",
+          "oklch(37.9% 0.009 258.3)",
+          "oklch(49.3% 0.009 258.3)",
+          "oklch(60.7% 0.009 258.3)",
+          "oklch(72.1% 0.007 258.3)",
+          "oklch(83.6% 0.005 258.3)",
+          "oklch(95.0% 0.002 258.3)"
+        ]
+      },
+      "base-tinta": {
+        "role": "primary",
+        "displayName": "Base, tinta",
+        "canonical": "#12163f",
+        "tonalRamp": [
+          "oklch(15.0% 0.035 274.2)",
+          "oklch(26.4% 0.054 274.2)",
+          "oklch(37.9% 0.074 274.2)",
+          "oklch(49.3% 0.077 274.2)",
+          "oklch(60.7% 0.077 274.2)",
+          "oklch(72.1% 0.062 274.2)",
+          "oklch(83.6% 0.039 274.2)",
+          "oklch(95.0% 0.019 274.2)"
+        ]
+      },
+      "base-suave": {
+        "role": "primary",
+        "displayName": "Base, suave",
+        "canonical": "#454a78",
+        "tonalRamp": [
+          "oklch(15.0% 0.034 277.9)",
+          "oklch(26.4% 0.053 277.9)",
+          "oklch(37.9% 0.073 277.9)",
+          "oklch(49.3% 0.076 277.9)",
+          "oklch(60.7% 0.076 277.9)",
+          "oklch(72.1% 0.061 277.9)",
+          "oklch(83.6% 0.038 277.9)",
+          "oklch(95.0% 0.019 277.9)"
+        ]
+      },
+      "base-acento": {
+        "role": "primary",
+        "displayName": "Base, acento",
+        "canonical": "#2a35e0",
+        "tonalRamp": [
+          "oklch(15.0% 0.112 269.0)",
+          "oklch(26.4% 0.174 269.0)",
+          "oklch(37.9% 0.237 269.0)",
+          "oklch(49.3% 0.249 269.0)",
+          "oklch(60.7% 0.249 269.0)",
+          "oklch(72.1% 0.199 269.0)",
+          "oklch(83.6% 0.125 269.0)",
+          "oklch(95.0% 0.062 269.0)"
+        ]
+      },
+      "base-fondo-noche": {
+        "role": "primary",
+        "displayName": "Base, fondo de noche",
+        "canonical": "#0f1333",
+        "tonalRamp": [
+          "oklch(15.0% 0.028 274.1)",
+          "oklch(26.4% 0.044 274.1)",
+          "oklch(37.9% 0.06 274.1)",
+          "oklch(49.3% 0.063 274.1)",
+          "oklch(60.7% 0.063 274.1)",
+          "oklch(72.1% 0.05 274.1)",
+          "oklch(83.6% 0.031 274.1)",
+          "oklch(95.0% 0.016 274.1)"
+        ]
+      },
+      "base-tinta-noche": {
+        "role": "primary",
+        "displayName": "Base, tinta de noche",
+        "canonical": "#e0e6ff",
+        "tonalRamp": [
+          "oklch(15.0% 0.016 275.0)",
+          "oklch(26.4% 0.024 275.0)",
+          "oklch(37.9% 0.033 275.0)",
+          "oklch(49.3% 0.035 275.0)",
+          "oklch(60.7% 0.035 275.0)",
+          "oklch(72.1% 0.028 275.0)",
+          "oklch(83.6% 0.017 275.0)",
+          "oklch(95.0% 0.009 275.0)"
+        ]
+      },
+      "base-suave-noche": {
+        "role": "primary",
+        "displayName": "Base, suave de noche",
+        "canonical": "#a9b1de",
+        "tonalRamp": [
+          "oklch(15.0% 0.029 276.9)",
+          "oklch(26.4% 0.045 276.9)",
+          "oklch(37.9% 0.062 276.9)",
+          "oklch(49.3% 0.065 276.9)",
+          "oklch(60.7% 0.065 276.9)",
+          "oklch(72.1% 0.052 276.9)",
+          "oklch(83.6% 0.032 276.9)",
+          "oklch(95.0% 0.016 276.9)"
+        ]
+      },
+      "base-acento-noche": {
+        "role": "primary",
+        "displayName": "Base, acento de noche",
+        "canonical": "#98a2ff",
+        "tonalRamp": [
+          "oklch(15.0% 0.06 277.9)",
+          "oklch(26.4% 0.094 277.9)",
+          "oklch(37.9% 0.128 277.9)",
+          "oklch(49.3% 0.134 277.9)",
+          "oklch(60.7% 0.134 277.9)",
+          "oklch(72.1% 0.107 277.9)",
+          "oklch(83.6% 0.067 277.9)",
+          "oklch(95.0% 0.034 277.9)"
+        ]
+      },
+      "mar-fondo": {
+        "role": "secondary",
+        "displayName": "Mar, fondo",
+        "canonical": "#5fb0ce",
+        "tonalRamp": [
+          "oklch(15.0% 0.041 224.4)",
+          "oklch(26.4% 0.063 224.4)",
+          "oklch(37.9% 0.086 224.4)",
+          "oklch(49.3% 0.09 224.4)",
+          "oklch(60.7% 0.09 224.4)",
+          "oklch(72.1% 0.072 224.4)",
+          "oklch(83.6% 0.045 224.4)",
+          "oklch(95.0% 0.023 224.4)"
+        ]
+      },
+      "mar-tinta": {
+        "role": "secondary",
+        "displayName": "Mar, tinta",
+        "canonical": "#0f1440",
+        "tonalRamp": [
+          "oklch(15.0% 0.037 272.6)",
+          "oklch(26.4% 0.058 272.6)",
+          "oklch(37.9% 0.079 272.6)",
+          "oklch(49.3% 0.083 272.6)",
+          "oklch(60.7% 0.083 272.6)",
+          "oklch(72.1% 0.066 272.6)",
+          "oklch(83.6% 0.042 272.6)",
+          "oklch(95.0% 0.021 272.6)"
+        ]
+      },
+      "mar-suave": {
+        "role": "secondary",
+        "displayName": "Mar, suave",
+        "canonical": "#14204f",
+        "tonalRamp": [
+          "oklch(15.0% 0.04 268.9)",
+          "oklch(26.4% 0.061 268.9)",
+          "oklch(37.9% 0.083 268.9)",
+          "oklch(49.3% 0.088 268.9)",
+          "oklch(60.7% 0.088 268.9)",
+          "oklch(72.1% 0.07 268.9)",
+          "oklch(83.6% 0.044 268.9)",
+          "oklch(95.0% 0.022 268.9)"
+        ]
+      },
+      "mar-acento": {
+        "role": "secondary",
+        "displayName": "Mar, acento",
+        "canonical": "#0f1440",
+        "tonalRamp": [
+          "oklch(15.0% 0.037 272.6)",
+          "oklch(26.4% 0.058 272.6)",
+          "oklch(37.9% 0.079 272.6)",
+          "oklch(49.3% 0.083 272.6)",
+          "oklch(60.7% 0.083 272.6)",
+          "oklch(72.1% 0.066 272.6)",
+          "oklch(83.6% 0.042 272.6)",
+          "oklch(95.0% 0.021 272.6)"
+        ]
+      },
+      "mar-fondo-noche": {
+        "role": "secondary",
+        "displayName": "Mar, fondo de noche",
+        "canonical": "#141a3a",
+        "tonalRamp": [
+          "oklch(15.0% 0.028 272.7)",
+          "oklch(26.4% 0.043 272.7)",
+          "oklch(37.9% 0.059 272.7)",
+          "oklch(49.3% 0.062 272.7)",
+          "oklch(60.7% 0.062 272.7)",
+          "oklch(72.1% 0.049 272.7)",
+          "oklch(83.6% 0.031 272.7)",
+          "oklch(95.0% 0.015 272.7)"
+        ]
+      },
+      "mar-tinta-noche": {
+        "role": "secondary",
+        "displayName": "Mar, tinta de noche",
+        "canonical": "#e4ebff",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 270.4)",
+          "oklch(26.4% 0.02 270.4)",
+          "oklch(37.9% 0.027 270.4)",
+          "oklch(49.3% 0.028 270.4)",
+          "oklch(60.7% 0.028 270.4)",
+          "oklch(72.1% 0.022 270.4)",
+          "oklch(83.6% 0.014 270.4)",
+          "oklch(95.0% 0.007 270.4)"
+        ]
+      },
+      "mar-suave-noche": {
+        "role": "secondary",
+        "displayName": "Mar, suave de noche",
+        "canonical": "#bcc8f2",
+        "tonalRamp": [
+          "oklch(15.0% 0.027 272.5)",
+          "oklch(26.4% 0.042 272.5)",
+          "oklch(37.9% 0.057 272.5)",
+          "oklch(49.3% 0.06 272.5)",
+          "oklch(60.7% 0.06 272.5)",
+          "oklch(72.1% 0.048 272.5)",
+          "oklch(83.6% 0.03 272.5)",
+          "oklch(95.0% 0.015 272.5)"
+        ]
+      },
+      "mar-acento-noche": {
+        "role": "secondary",
+        "displayName": "Mar, acento de noche",
+        "canonical": "#e4ebff",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 270.4)",
+          "oklch(26.4% 0.02 270.4)",
+          "oklch(37.9% 0.027 270.4)",
+          "oklch(49.3% 0.028 270.4)",
+          "oklch(60.7% 0.028 270.4)",
+          "oklch(72.1% 0.022 270.4)",
+          "oklch(83.6% 0.014 270.4)",
+          "oklch(95.0% 0.007 270.4)"
+        ]
+      },
+      "atic-fondo": {
+        "role": "secondary",
+        "displayName": "Atic, fondo",
+        "canonical": "#b4efcd",
+        "tonalRamp": [
+          "oklch(15.0% 0.034 159.2)",
+          "oklch(26.4% 0.053 159.2)",
+          "oklch(37.9% 0.072 159.2)",
+          "oklch(49.3% 0.076 159.2)",
+          "oklch(60.7% 0.076 159.2)",
+          "oklch(72.1% 0.061 159.2)",
+          "oklch(83.6% 0.038 159.2)",
+          "oklch(95.0% 0.019 159.2)"
+        ]
+      },
+      "atic-tinta": {
+        "role": "secondary",
+        "displayName": "Atic, tinta",
+        "canonical": "#042a1b",
+        "tonalRamp": [
+          "oklch(15.0% 0.023 162.4)",
+          "oklch(26.4% 0.036 162.4)",
+          "oklch(37.9% 0.049 162.4)",
+          "oklch(49.3% 0.051 162.4)",
+          "oklch(60.7% 0.051 162.4)",
+          "oklch(72.1% 0.041 162.4)",
+          "oklch(83.6% 0.026 162.4)",
+          "oklch(95.0% 0.013 162.4)"
+        ]
+      },
+      "atic-suave": {
+        "role": "secondary",
+        "displayName": "Atic, suave",
+        "canonical": "#1f5540",
+        "tonalRamp": [
+          "oklch(15.0% 0.03 164.6)",
+          "oklch(26.4% 0.047 164.6)",
+          "oklch(37.9% 0.064 164.6)",
+          "oklch(49.3% 0.068 164.6)",
+          "oklch(60.7% 0.068 164.6)",
+          "oklch(72.1% 0.054 164.6)",
+          "oklch(83.6% 0.034 164.6)",
+          "oklch(95.0% 0.017 164.6)"
+        ]
+      },
+      "atic-acento": {
+        "role": "secondary",
+        "displayName": "Atic, acento",
+        "canonical": "#08643f",
+        "tonalRamp": [
+          "oklch(15.0% 0.045 158.9)",
+          "oklch(26.4% 0.07 158.9)",
+          "oklch(37.9% 0.094 158.9)",
+          "oklch(49.3% 0.099 158.9)",
+          "oklch(60.7% 0.099 158.9)",
+          "oklch(72.1% 0.08 158.9)",
+          "oklch(83.6% 0.05 158.9)",
+          "oklch(95.0% 0.025 158.9)"
+        ]
+      },
+      "atic-fondo-noche": {
+        "role": "secondary",
+        "displayName": "Atic, fondo de noche",
+        "canonical": "#04261a",
+        "tonalRamp": [
+          "oklch(15.0% 0.021 165.5)",
+          "oklch(26.4% 0.032 165.5)",
+          "oklch(37.9% 0.043 165.5)",
+          "oklch(49.3% 0.046 165.5)",
+          "oklch(60.7% 0.046 165.5)",
+          "oklch(72.1% 0.036 165.5)",
+          "oklch(83.6% 0.023 165.5)",
+          "oklch(95.0% 0.011 165.5)"
+        ]
+      },
+      "atic-tinta-noche": {
+        "role": "secondary",
+        "displayName": "Atic, tinta de noche",
+        "canonical": "#cdf8e0",
+        "tonalRamp": [
+          "oklch(15.0% 0.025 160.7)",
+          "oklch(26.4% 0.038 160.7)",
+          "oklch(37.9% 0.052 160.7)",
+          "oklch(49.3% 0.055 160.7)",
+          "oklch(60.7% 0.055 160.7)",
+          "oklch(72.1% 0.044 160.7)",
+          "oklch(83.6% 0.027 160.7)",
+          "oklch(95.0% 0.014 160.7)"
+        ]
+      },
+      "atic-suave-noche": {
+        "role": "secondary",
+        "displayName": "Atic, suave de noche",
+        "canonical": "#8fcbb0",
+        "tonalRamp": [
+          "oklch(15.0% 0.033 164.9)",
+          "oklch(26.4% 0.051 164.9)",
+          "oklch(37.9% 0.069 164.9)",
+          "oklch(49.3% 0.073 164.9)",
+          "oklch(60.7% 0.073 164.9)",
+          "oklch(72.1% 0.058 164.9)",
+          "oklch(83.6% 0.036 164.9)",
+          "oklch(95.0% 0.018 164.9)"
+        ]
+      },
+      "atic-acento-noche": {
+        "role": "secondary",
+        "displayName": "Atic, acento de noche",
+        "canonical": "#6ae8ac",
+        "tonalRamp": [
+          "oklch(15.0% 0.064 160.3)",
+          "oklch(26.4% 0.1 160.3)",
+          "oklch(37.9% 0.135 160.3)",
+          "oklch(49.3% 0.142 160.3)",
+          "oklch(60.7% 0.142 160.3)",
+          "oklch(72.1% 0.114 160.3)",
+          "oklch(83.6% 0.071 160.3)",
+          "oklch(95.0% 0.036 160.3)"
+        ]
+      },
+      "atic-android-fondo": {
+        "role": "secondary",
+        "displayName": "Atic para Android, fondo",
+        "canonical": "#d6c8ff",
+        "tonalRamp": [
+          "oklch(15.0% 0.035 296.4)",
+          "oklch(26.4% 0.054 296.4)",
+          "oklch(37.9% 0.073 296.4)",
+          "oklch(49.3% 0.077 296.4)",
+          "oklch(60.7% 0.077 296.4)",
+          "oklch(72.1% 0.061 296.4)",
+          "oklch(83.6% 0.038 296.4)",
+          "oklch(95.0% 0.019 296.4)"
+        ]
+      },
+      "atic-android-tinta": {
+        "role": "secondary",
+        "displayName": "Atic para Android, tinta",
+        "canonical": "#1d0e50",
+        "tonalRamp": [
+          "oklch(15.0% 0.05 284.5)",
+          "oklch(26.4% 0.078 284.5)",
+          "oklch(37.9% 0.106 284.5)",
+          "oklch(49.3% 0.112 284.5)",
+          "oklch(60.7% 0.112 284.5)",
+          "oklch(72.1% 0.089 284.5)",
+          "oklch(83.6% 0.056 284.5)",
+          "oklch(95.0% 0.028 284.5)"
+        ]
+      },
+      "atic-android-suave": {
+        "role": "secondary",
+        "displayName": "Atic para Android, suave",
+        "canonical": "#46367f",
+        "tonalRamp": [
+          "oklch(15.0% 0.053 289.9)",
+          "oklch(26.4% 0.083 289.9)",
+          "oklch(37.9% 0.112 289.9)",
+          "oklch(49.3% 0.118 289.9)",
+          "oklch(60.7% 0.118 289.9)",
+          "oklch(72.1% 0.095 289.9)",
+          "oklch(83.6% 0.059 289.9)",
+          "oklch(95.0% 0.03 289.9)"
+        ]
+      },
+      "atic-android-acento": {
+        "role": "secondary",
+        "displayName": "Atic para Android, acento",
+        "canonical": "#5128d0",
+        "tonalRamp": [
+          "oklch(15.0% 0.105 283.2)",
+          "oklch(26.4% 0.163 283.2)",
+          "oklch(37.9% 0.222 283.2)",
+          "oklch(49.3% 0.233 283.2)",
+          "oklch(60.7% 0.233 283.2)",
+          "oklch(72.1% 0.187 283.2)",
+          "oklch(83.6% 0.117 283.2)",
+          "oklch(95.0% 0.058 283.2)"
+        ]
+      },
+      "atic-android-fondo-noche": {
+        "role": "secondary",
+        "displayName": "Atic para Android, fondo de noche",
+        "canonical": "#1b1040",
+        "tonalRamp": [
+          "oklch(15.0% 0.039 287.7)",
+          "oklch(26.4% 0.061 287.7)",
+          "oklch(37.9% 0.082 287.7)",
+          "oklch(49.3% 0.086 287.7)",
+          "oklch(60.7% 0.086 287.7)",
+          "oklch(72.1% 0.069 287.7)",
+          "oklch(83.6% 0.043 287.7)",
+          "oklch(95.0% 0.022 287.7)"
+        ]
+      },
+      "atic-android-tinta-noche": {
+        "role": "secondary",
+        "displayName": "Atic para Android, tinta de noche",
+        "canonical": "#e6dcff",
+        "tonalRamp": [
+          "oklch(15.0% 0.022 298.5)",
+          "oklch(26.4% 0.034 298.5)",
+          "oklch(37.9% 0.046 298.5)",
+          "oklch(49.3% 0.048 298.5)",
+          "oklch(60.7% 0.048 298.5)",
+          "oklch(72.1% 0.039 298.5)",
+          "oklch(83.6% 0.024 298.5)",
+          "oklch(95.0% 0.012 298.5)"
+        ]
+      },
+      "atic-android-suave-noche": {
+        "role": "secondary",
+        "displayName": "Atic para Android, suave de noche",
+        "canonical": "#b3a3e6",
+        "tonalRamp": [
+          "oklch(15.0% 0.043 294.9)",
+          "oklch(26.4% 0.067 294.9)",
+          "oklch(37.9% 0.091 294.9)",
+          "oklch(49.3% 0.096 294.9)",
+          "oklch(60.7% 0.096 294.9)",
+          "oklch(72.1% 0.077 294.9)",
+          "oklch(83.6% 0.048 294.9)",
+          "oklch(95.0% 0.024 294.9)"
+        ]
+      },
+      "atic-android-acento-noche": {
+        "role": "secondary",
+        "displayName": "Atic para Android, acento de noche",
+        "canonical": "#bba6ff",
+        "tonalRamp": [
+          "oklch(15.0% 0.057 294.1)",
+          "oklch(26.4% 0.088 294.1)",
+          "oklch(37.9% 0.12 294.1)",
+          "oklch(49.3% 0.126 294.1)",
+          "oklch(60.7% 0.126 294.1)",
+          "oklch(72.1% 0.101 294.1)",
+          "oklch(83.6% 0.063 294.1)",
+          "oklch(95.0% 0.032 294.1)"
+        ]
+      },
+      "pet-float-fondo": {
+        "role": "secondary",
+        "displayName": "Pet Float, fondo",
+        "canonical": "#ffb668",
+        "tonalRamp": [
+          "oklch(15.0% 0.057 66.3)",
+          "oklch(26.4% 0.089 66.3)",
+          "oklch(37.9% 0.121 66.3)",
+          "oklch(49.3% 0.127 66.3)",
+          "oklch(60.7% 0.127 66.3)",
+          "oklch(72.1% 0.102 66.3)",
+          "oklch(83.6% 0.064 66.3)",
+          "oklch(95.0% 0.032 66.3)"
+        ]
+      },
+      "pet-float-tinta": {
+        "role": "secondary",
+        "displayName": "Pet Float, tinta",
+        "canonical": "#3a1600",
+        "tonalRamp": [
+          "oklch(15.0% 0.03 50.0)",
+          "oklch(26.4% 0.047 50.0)",
+          "oklch(37.9% 0.063 50.0)",
+          "oklch(49.3% 0.066 50.0)",
+          "oklch(60.7% 0.066 50.0)",
+          "oklch(72.1% 0.053 50.0)",
+          "oklch(83.6% 0.033 50.0)",
+          "oklch(95.0% 0.017 50.0)"
+        ]
+      },
+      "pet-float-suave": {
+        "role": "secondary",
+        "displayName": "Pet Float, suave",
+        "canonical": "#6d3508",
+        "tonalRamp": [
+          "oklch(15.0% 0.043 52.5)",
+          "oklch(26.4% 0.067 52.5)",
+          "oklch(37.9% 0.091 52.5)",
+          "oklch(49.3% 0.095 52.5)",
+          "oklch(60.7% 0.095 52.5)",
+          "oklch(72.1% 0.076 52.5)",
+          "oklch(83.6% 0.048 52.5)",
+          "oklch(95.0% 0.024 52.5)"
+        ]
+      },
+      "pet-float-acento": {
+        "role": "secondary",
+        "displayName": "Pet Float, acento",
+        "canonical": "#8f2e00",
+        "tonalRamp": [
+          "oklch(15.0% 0.067 39.8)",
+          "oklch(26.4% 0.104 39.8)",
+          "oklch(37.9% 0.141 39.8)",
+          "oklch(49.3% 0.149 39.8)",
+          "oklch(60.7% 0.149 39.8)",
+          "oklch(72.1% 0.119 39.8)",
+          "oklch(83.6% 0.074 39.8)",
+          "oklch(95.0% 0.037 39.8)"
+        ]
+      },
+      "pet-float-fondo-noche": {
+        "role": "secondary",
+        "displayName": "Pet Float, fondo de noche",
+        "canonical": "#3b1a05",
+        "tonalRamp": [
+          "oklch(15.0% 0.027 50.1)",
+          "oklch(26.4% 0.043 50.1)",
+          "oklch(37.9% 0.058 50.1)",
+          "oklch(49.3% 0.061 50.1)",
+          "oklch(60.7% 0.061 50.1)",
+          "oklch(72.1% 0.049 50.1)",
+          "oklch(83.6% 0.03 50.1)",
+          "oklch(95.0% 0.015 50.1)"
+        ]
+      },
+      "pet-float-tinta-noche": {
+        "role": "secondary",
+        "displayName": "Pet Float, tinta de noche",
+        "canonical": "#ffe5cb",
+        "tonalRamp": [
+          "oklch(15.0% 0.02 67.2)",
+          "oklch(26.4% 0.031 67.2)",
+          "oklch(37.9% 0.042 67.2)",
+          "oklch(49.3% 0.045 67.2)",
+          "oklch(60.7% 0.045 67.2)",
+          "oklch(72.1% 0.036 67.2)",
+          "oklch(83.6% 0.022 67.2)",
+          "oklch(95.0% 0.011 67.2)"
+        ]
+      },
+      "pet-float-suave-noche": {
+        "role": "secondary",
+        "displayName": "Pet Float, suave de noche",
+        "canonical": "#e3b088",
+        "tonalRamp": [
+          "oklch(15.0% 0.036 59.4)",
+          "oklch(26.4% 0.056 59.4)",
+          "oklch(37.9% 0.076 59.4)",
+          "oklch(49.3% 0.08 59.4)",
+          "oklch(60.7% 0.08 59.4)",
+          "oklch(72.1% 0.064 59.4)",
+          "oklch(83.6% 0.04 59.4)",
+          "oklch(95.0% 0.02 59.4)"
+        ]
+      },
+      "pet-float-acento-noche": {
+        "role": "secondary",
+        "displayName": "Pet Float, acento de noche",
+        "canonical": "#ffb069",
+        "tonalRamp": [
+          "oklch(15.0% 0.057 61.5)",
+          "oklch(26.4% 0.089 61.5)",
+          "oklch(37.9% 0.121 61.5)",
+          "oklch(49.3% 0.127 61.5)",
+          "oklch(60.7% 0.127 61.5)",
+          "oklch(72.1% 0.102 61.5)",
+          "oklch(83.6% 0.064 61.5)",
+          "oklch(95.0% 0.032 61.5)"
+        ]
+      },
+      "vlad-fondo": {
+        "role": "secondary",
+        "displayName": "Vlad, fondo",
+        "canonical": "#290101",
+        "tonalRamp": [
+          "oklch(15.0% 0.031 28.2)",
+          "oklch(26.4% 0.049 28.2)",
+          "oklch(37.9% 0.066 28.2)",
+          "oklch(49.3% 0.07 28.2)",
+          "oklch(60.7% 0.07 28.2)",
+          "oklch(72.1% 0.056 28.2)",
+          "oklch(83.6% 0.035 28.2)",
+          "oklch(95.0% 0.017 28.2)"
+        ]
+      },
+      "vlad-tinta": {
+        "role": "secondary",
+        "displayName": "Vlad, tinta",
+        "canonical": "#ffece8",
+        "tonalRamp": [
+          "oklch(15.0% 0.01 31.8)",
+          "oklch(26.4% 0.015 31.8)",
+          "oklch(37.9% 0.02 31.8)",
+          "oklch(49.3% 0.021 31.8)",
+          "oklch(60.7% 0.021 31.8)",
+          "oklch(72.1% 0.017 31.8)",
+          "oklch(83.6% 0.011 31.8)",
+          "oklch(95.0% 0.005 31.8)"
+        ]
+      },
+      "vlad-suave": {
+        "role": "secondary",
+        "displayName": "Vlad, suave",
+        "canonical": "#eab0a8",
+        "tonalRamp": [
+          "oklch(15.0% 0.031 27.6)",
+          "oklch(26.4% 0.048 27.6)",
+          "oklch(37.9% 0.066 27.6)",
+          "oklch(49.3% 0.069 27.6)",
+          "oklch(60.7% 0.069 27.6)",
+          "oklch(72.1% 0.055 27.6)",
+          "oklch(83.6% 0.035 27.6)",
+          "oklch(95.0% 0.017 27.6)"
+        ]
+      },
+      "vlad-acento": {
+        "role": "secondary",
+        "displayName": "Vlad, acento",
+        "canonical": "#ff9c90",
+        "tonalRamp": [
+          "oklch(15.0% 0.054 27.5)",
+          "oklch(26.4% 0.084 27.5)",
+          "oklch(37.9% 0.115 27.5)",
+          "oklch(49.3% 0.121 27.5)",
+          "oklch(60.7% 0.121 27.5)",
+          "oklch(72.1% 0.096 27.5)",
+          "oklch(83.6% 0.06 27.5)",
+          "oklch(95.0% 0.03 27.5)"
+        ]
+      },
+      "halftone-studio-fondo": {
+        "role": "secondary",
+        "displayName": "Halftone Studio, fondo",
+        "canonical": "#f3f5fb",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 271.3)",
+          "oklch(26.4% 0.006 271.3)",
+          "oklch(37.9% 0.008 271.3)",
+          "oklch(49.3% 0.008 271.3)",
+          "oklch(60.7% 0.008 271.3)",
+          "oklch(72.1% 0.007 271.3)",
+          "oklch(83.6% 0.004 271.3)",
+          "oklch(95.0% 0.002 271.3)"
+        ]
+      },
+      "halftone-studio-tinta": {
+        "role": "secondary",
+        "displayName": "Halftone Studio, tinta",
+        "canonical": "#1c27cf",
+        "tonalRamp": [
+          "oklch(15.0% 0.11 267.4)",
+          "oklch(26.4% 0.171 267.4)",
+          "oklch(37.9% 0.233 267.4)",
+          "oklch(49.3% 0.245 267.4)",
+          "oklch(60.7% 0.245 267.4)",
+          "oklch(72.1% 0.196 267.4)",
+          "oklch(83.6% 0.122 267.4)",
+          "oklch(95.0% 0.061 267.4)"
+        ]
+      },
+      "halftone-studio-suave": {
+        "role": "secondary",
+        "displayName": "Halftone Studio, suave",
+        "canonical": "#3f49c4",
+        "tonalRamp": [
+          "oklch(15.0% 0.085 273.2)",
+          "oklch(26.4% 0.132 273.2)",
+          "oklch(37.9% 0.18 273.2)",
+          "oklch(49.3% 0.189 273.2)",
+          "oklch(60.7% 0.189 273.2)",
+          "oklch(72.1% 0.151 273.2)",
+          "oklch(83.6% 0.095 273.2)",
+          "oklch(95.0% 0.047 273.2)"
+        ]
+      },
+      "halftone-studio-acento": {
+        "role": "secondary",
+        "displayName": "Halftone Studio, acento",
+        "canonical": "#1c27cf",
+        "tonalRamp": [
+          "oklch(15.0% 0.11 267.4)",
+          "oklch(26.4% 0.171 267.4)",
+          "oklch(37.9% 0.233 267.4)",
+          "oklch(49.3% 0.245 267.4)",
+          "oklch(60.7% 0.245 267.4)",
+          "oklch(72.1% 0.196 267.4)",
+          "oklch(83.6% 0.122 267.4)",
+          "oklch(95.0% 0.061 267.4)"
+        ]
+      },
+      "halftone-studio-fondo-noche": {
+        "role": "secondary",
+        "displayName": "Halftone Studio, fondo de noche",
+        "canonical": "#1a24bd",
+        "tonalRamp": [
+          "oklch(15.0% 0.102 267.7)",
+          "oklch(26.4% 0.159 267.7)",
+          "oklch(37.9% 0.216 267.7)",
+          "oklch(49.3% 0.227 267.7)",
+          "oklch(60.7% 0.227 267.7)",
+          "oklch(72.1% 0.182 267.7)",
+          "oklch(83.6% 0.114 267.7)",
+          "oklch(95.0% 0.057 267.7)"
+        ]
+      },
+      "halftone-studio-tinta-noche": {
+        "role": "secondary",
+        "displayName": "Halftone Studio, tinta de noche",
+        "canonical": "#f2f4ff",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 277.9)",
+          "oklch(26.4% 0.01 277.9)",
+          "oklch(37.9% 0.014 277.9)",
+          "oklch(49.3% 0.015 277.9)",
+          "oklch(60.7% 0.015 277.9)",
+          "oklch(72.1% 0.012 277.9)",
+          "oklch(83.6% 0.007 277.9)",
+          "oklch(95.0% 0.004 277.9)"
+        ]
+      },
+      "halftone-studio-suave-noche": {
+        "role": "secondary",
+        "displayName": "Halftone Studio, suave de noche",
+        "canonical": "#cfd5ff",
+        "tonalRamp": [
+          "oklch(15.0% 0.026 278.7)",
+          "oklch(26.4% 0.041 278.7)",
+          "oklch(37.9% 0.055 278.7)",
+          "oklch(49.3% 0.058 278.7)",
+          "oklch(60.7% 0.058 278.7)",
+          "oklch(72.1% 0.047 278.7)",
+          "oklch(83.6% 0.029 278.7)",
+          "oklch(95.0% 0.015 278.7)"
+        ]
+      },
+      "halftone-studio-acento-noche": {
+        "role": "secondary",
+        "displayName": "Halftone Studio, acento de noche",
+        "canonical": "#f2f4ff",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 277.9)",
+          "oklch(26.4% 0.01 277.9)",
+          "oklch(37.9% 0.014 277.9)",
+          "oklch(49.3% 0.015 277.9)",
+          "oklch(60.7% 0.015 277.9)",
+          "oklch(72.1% 0.012 277.9)",
+          "oklch(83.6% 0.007 277.9)",
+          "oklch(95.0% 0.004 277.9)"
+        ]
+      },
+      "cuanto-sale-fondo": {
+        "role": "secondary",
+        "displayName": "Cuánto Sale, fondo",
+        "canonical": "#17683f",
+        "tonalRamp": [
+          "oklch(15.0% 0.045 155.9)",
+          "oklch(26.4% 0.071 155.9)",
+          "oklch(37.9% 0.096 155.9)",
+          "oklch(49.3% 0.101 155.9)",
+          "oklch(60.7% 0.101 155.9)",
+          "oklch(72.1% 0.081 155.9)",
+          "oklch(83.6% 0.051 155.9)",
+          "oklch(95.0% 0.025 155.9)"
+        ]
+      },
+      "cuanto-sale-tinta": {
+        "role": "secondary",
+        "displayName": "Cuánto Sale, tinta",
+        "canonical": "#f1ffe9",
+        "tonalRamp": [
+          "oklch(15.0% 0.015 133.9)",
+          "oklch(26.4% 0.023 133.9)",
+          "oklch(37.9% 0.031 133.9)",
+          "oklch(49.3% 0.032 133.9)",
+          "oklch(60.7% 0.032 133.9)",
+          "oklch(72.1% 0.026 133.9)",
+          "oklch(83.6% 0.016 133.9)",
+          "oklch(95.0% 0.008 133.9)"
+        ]
+      },
+      "cuanto-sale-suave": {
+        "role": "secondary",
+        "displayName": "Cuánto Sale, suave",
+        "canonical": "#c4e8c9",
+        "tonalRamp": [
+          "oklch(15.0% 0.025 149.0)",
+          "oklch(26.4% 0.04 149.0)",
+          "oklch(37.9% 0.054 149.0)",
+          "oklch(49.3% 0.056 149.0)",
+          "oklch(60.7% 0.056 149.0)",
+          "oklch(72.1% 0.045 149.0)",
+          "oklch(83.6% 0.028 149.0)",
+          "oklch(95.0% 0.014 149.0)"
+        ]
+      },
+      "cuanto-sale-acento": {
+        "role": "secondary",
+        "displayName": "Cuánto Sale, acento",
+        "canonical": "#c8f56a",
+        "tonalRamp": [
+          "oklch(15.0% 0.078 124.8)",
+          "oklch(26.4% 0.121 124.8)",
+          "oklch(37.9% 0.164 124.8)",
+          "oklch(49.3% 0.173 124.8)",
+          "oklch(60.7% 0.173 124.8)",
+          "oklch(72.1% 0.138 124.8)",
+          "oklch(83.6% 0.087 124.8)",
+          "oklch(95.0% 0.043 124.8)"
+        ]
+      },
+      "cuanto-sale-fondo-noche": {
+        "role": "secondary",
+        "displayName": "Cuánto Sale, fondo de noche",
+        "canonical": "#0a3a22",
+        "tonalRamp": [
+          "oklch(15.0% 0.03 156.6)",
+          "oklch(26.4% 0.046 156.6)",
+          "oklch(37.9% 0.063 156.6)",
+          "oklch(49.3% 0.066 156.6)",
+          "oklch(60.7% 0.066 156.6)",
+          "oklch(72.1% 0.053 156.6)",
+          "oklch(83.6% 0.033 156.6)",
+          "oklch(95.0% 0.017 156.6)"
+        ]
+      },
+      "cuanto-sale-tinta-noche": {
+        "role": "secondary",
+        "displayName": "Cuánto Sale, tinta de noche",
+        "canonical": "#e8fbdf",
+        "tonalRamp": [
+          "oklch(15.0% 0.019 135.5)",
+          "oklch(26.4% 0.029 135.5)",
+          "oklch(37.9% 0.04 135.5)",
+          "oklch(49.3% 0.042 135.5)",
+          "oklch(60.7% 0.042 135.5)",
+          "oklch(72.1% 0.034 135.5)",
+          "oklch(83.6% 0.021 135.5)",
+          "oklch(95.0% 0.01 135.5)"
+        ]
+      },
+      "cuanto-sale-suave-noche": {
+        "role": "secondary",
+        "displayName": "Cuánto Sale, suave de noche",
+        "canonical": "#a4cfae",
+        "tonalRamp": [
+          "oklch(15.0% 0.029 151.8)",
+          "oklch(26.4% 0.045 151.8)",
+          "oklch(37.9% 0.061 151.8)",
+          "oklch(49.3% 0.065 151.8)",
+          "oklch(60.7% 0.065 151.8)",
+          "oklch(72.1% 0.052 151.8)",
+          "oklch(83.6% 0.032 151.8)",
+          "oklch(95.0% 0.016 151.8)"
+        ]
+      },
+      "cuanto-sale-acento-noche": {
+        "role": "secondary",
+        "displayName": "Cuánto Sale, acento de noche",
+        "canonical": "#c8f56a",
+        "tonalRamp": [
+          "oklch(15.0% 0.078 124.8)",
+          "oklch(26.4% 0.121 124.8)",
+          "oklch(37.9% 0.164 124.8)",
+          "oklch(49.3% 0.173 124.8)",
+          "oklch(60.7% 0.173 124.8)",
+          "oklch(72.1% 0.138 124.8)",
+          "oklch(83.6% 0.087 124.8)",
+          "oklch(95.0% 0.043 124.8)"
+        ]
+      },
+      "pedi-fondo": {
+        "role": "secondary",
+        "displayName": "Pedi, fondo",
+        "canonical": "#fbeee2",
+        "tonalRamp": [
+          "oklch(15.0% 0.01 65.3)",
+          "oklch(26.4% 0.015 65.3)",
+          "oklch(37.9% 0.02 65.3)",
+          "oklch(49.3% 0.021 65.3)",
+          "oklch(60.7% 0.021 65.3)",
+          "oklch(72.1% 0.017 65.3)",
+          "oklch(83.6% 0.011 65.3)",
+          "oklch(95.0% 0.005 65.3)"
+        ]
+      },
+      "pedi-tinta": {
+        "role": "secondary",
+        "displayName": "Pedi, tinta",
+        "canonical": "#3a1712",
+        "tonalRamp": [
+          "oklch(15.0% 0.026 29.8)",
+          "oklch(26.4% 0.04 29.8)",
+          "oklch(37.9% 0.054 29.8)",
+          "oklch(49.3% 0.057 29.8)",
+          "oklch(60.7% 0.057 29.8)",
+          "oklch(72.1% 0.045 29.8)",
+          "oklch(83.6% 0.028 29.8)",
+          "oklch(95.0% 0.014 29.8)"
+        ]
+      },
+      "pedi-suave": {
+        "role": "secondary",
+        "displayName": "Pedi, suave",
+        "canonical": "#74443a",
+        "tonalRamp": [
+          "oklch(15.0% 0.031 32.6)",
+          "oklch(26.4% 0.048 32.6)",
+          "oklch(37.9% 0.065 32.6)",
+          "oklch(49.3% 0.069 32.6)",
+          "oklch(60.7% 0.069 32.6)",
+          "oklch(72.1% 0.055 32.6)",
+          "oklch(83.6% 0.034 32.6)",
+          "oklch(95.0% 0.017 32.6)"
+        ]
+      },
+      "pedi-acento": {
+        "role": "secondary",
+        "displayName": "Pedi, acento",
+        "canonical": "#b23a28",
+        "tonalRamp": [
+          "oklch(15.0% 0.072 31.3)",
+          "oklch(26.4% 0.111 31.3)",
+          "oklch(37.9% 0.151 31.3)",
+          "oklch(49.3% 0.159 31.3)",
+          "oklch(60.7% 0.159 31.3)",
+          "oklch(72.1% 0.127 31.3)",
+          "oklch(83.6% 0.079 31.3)",
+          "oklch(95.0% 0.04 31.3)"
+        ]
+      },
+      "pedi-fondo-noche": {
+        "role": "secondary",
+        "displayName": "Pedi, fondo de noche",
+        "canonical": "#34130d",
+        "tonalRamp": [
+          "oklch(15.0% 0.025 32.0)",
+          "oklch(26.4% 0.038 32.0)",
+          "oklch(37.9% 0.052 32.0)",
+          "oklch(49.3% 0.055 32.0)",
+          "oklch(60.7% 0.055 32.0)",
+          "oklch(72.1% 0.044 32.0)",
+          "oklch(83.6% 0.027 32.0)",
+          "oklch(95.0% 0.014 32.0)"
+        ]
+      },
+      "pedi-tinta-noche": {
+        "role": "secondary",
+        "displayName": "Pedi, tinta de noche",
+        "canonical": "#ffe9dc",
+        "tonalRamp": [
+          "oklch(15.0% 0.013 52.7)",
+          "oklch(26.4% 0.021 52.7)",
+          "oklch(37.9% 0.028 52.7)",
+          "oklch(49.3% 0.03 52.7)",
+          "oklch(60.7% 0.03 52.7)",
+          "oklch(72.1% 0.024 52.7)",
+          "oklch(83.6% 0.015 52.7)",
+          "oklch(95.0% 0.007 52.7)"
+        ]
+      },
+      "pedi-suave-noche": {
+        "role": "secondary",
+        "displayName": "Pedi, suave de noche",
+        "canonical": "#dcae9f",
+        "tonalRamp": [
+          "oklch(15.0% 0.026 38.8)",
+          "oklch(26.4% 0.041 38.8)",
+          "oklch(37.9% 0.055 38.8)",
+          "oklch(49.3% 0.058 38.8)",
+          "oklch(60.7% 0.058 38.8)",
+          "oklch(72.1% 0.046 38.8)",
+          "oklch(83.6% 0.029 38.8)",
+          "oklch(95.0% 0.015 38.8)"
+        ]
+      },
+      "pedi-acento-noche": {
+        "role": "secondary",
+        "displayName": "Pedi, acento de noche",
+        "canonical": "#ff9a86",
+        "tonalRamp": [
+          "oklch(15.0% 0.056 32.0)",
+          "oklch(26.4% 0.088 32.0)",
+          "oklch(37.9% 0.119 32.0)",
+          "oklch(49.3% 0.125 32.0)",
+          "oklch(60.7% 0.125 32.0)",
+          "oklch(72.1% 0.1 32.0)",
+          "oklch(83.6% 0.063 32.0)",
+          "oklch(95.0% 0.031 32.0)"
+        ]
+      },
+      "gpui-m3-fondo": {
+        "role": "secondary",
+        "displayName": "gpui-m3, fondo",
+        "canonical": "oklch(.9 .075 350)",
+        "tonalRamp": [
+          "oklch(15.0% 0.034 350.0)",
+          "oklch(26.4% 0.052 350.0)",
+          "oklch(37.9% 0.071 350.0)",
+          "oklch(49.3% 0.075 350.0)",
+          "oklch(60.7% 0.075 350.0)",
+          "oklch(72.1% 0.06 350.0)",
+          "oklch(83.6% 0.037 350.0)",
+          "oklch(95.0% 0.019 350.0)"
+        ]
+      },
+      "gpui-m3-tinta": {
+        "role": "secondary",
+        "displayName": "gpui-m3, tinta",
+        "canonical": "oklch(.27 .09 350)",
+        "tonalRamp": [
+          "oklch(15.0% 0.041 350.0)",
+          "oklch(26.4% 0.063 350.0)",
+          "oklch(37.9% 0.085 350.0)",
+          "oklch(49.3% 0.09 350.0)",
+          "oklch(60.7% 0.09 350.0)",
+          "oklch(72.1% 0.072 350.0)",
+          "oklch(83.6% 0.045 350.0)",
+          "oklch(95.0% 0.022 350.0)"
+        ]
+      },
+      "gpui-m3-suave": {
+        "role": "secondary",
+        "displayName": "gpui-m3, suave",
+        "canonical": "oklch(.42 .1 350)",
+        "tonalRamp": [
+          "oklch(15.0% 0.045 350.0)",
+          "oklch(26.4% 0.07 350.0)",
+          "oklch(37.9% 0.095 350.0)",
+          "oklch(49.3% 0.1 350.0)",
+          "oklch(60.7% 0.1 350.0)",
+          "oklch(72.1% 0.08 350.0)",
+          "oklch(83.6% 0.05 350.0)",
+          "oklch(95.0% 0.025 350.0)"
+        ]
+      },
+      "gpui-m3-acento": {
+        "role": "secondary",
+        "displayName": "gpui-m3, acento",
+        "canonical": "oklch(.45 .17 350)",
+        "tonalRamp": [
+          "oklch(15.0% 0.077 350.0)",
+          "oklch(26.4% 0.119 350.0)",
+          "oklch(37.9% 0.162 350.0)",
+          "oklch(49.3% 0.17 350.0)",
+          "oklch(60.7% 0.17 350.0)",
+          "oklch(72.1% 0.136 350.0)",
+          "oklch(83.6% 0.085 350.0)",
+          "oklch(95.0% 0.043 350.0)"
+        ]
+      },
+      "gpui-m3-forma": {
+        "role": "secondary",
+        "displayName": "gpui-m3, forma",
+        "canonical": "oklch(.63 .23 350)",
+        "tonalRamp": [
+          "oklch(15.0% 0.104 350.0)",
+          "oklch(26.4% 0.161 350.0)",
+          "oklch(37.9% 0.218 350.0)",
+          "oklch(49.3% 0.23 350.0)",
+          "oklch(60.7% 0.23 350.0)",
+          "oklch(72.1% 0.184 350.0)",
+          "oklch(83.6% 0.115 350.0)",
+          "oklch(95.0% 0.058 350.0)"
+        ]
+      },
+      "gpui-m3-fondo-noche": {
+        "role": "secondary",
+        "displayName": "gpui-m3, fondo de noche",
+        "canonical": "oklch(.24 .07 350)",
+        "tonalRamp": [
+          "oklch(15.0% 0.032 350.0)",
+          "oklch(26.4% 0.049 350.0)",
+          "oklch(37.9% 0.067 350.0)",
+          "oklch(49.3% 0.07 350.0)",
+          "oklch(60.7% 0.07 350.0)",
+          "oklch(72.1% 0.056 350.0)",
+          "oklch(83.6% 0.035 350.0)",
+          "oklch(95.0% 0.018 350.0)"
+        ]
+      },
+      "gpui-m3-tinta-noche": {
+        "role": "secondary",
+        "displayName": "gpui-m3, tinta de noche",
+        "canonical": "oklch(.93 .05 350)",
+        "tonalRamp": [
+          "oklch(15.0% 0.023 350.0)",
+          "oklch(26.4% 0.035 350.0)",
+          "oklch(37.9% 0.048 350.0)",
+          "oklch(49.3% 0.05 350.0)",
+          "oklch(60.7% 0.05 350.0)",
+          "oklch(72.1% 0.04 350.0)",
+          "oklch(83.6% 0.025 350.0)",
+          "oklch(95.0% 0.013 350.0)"
+        ]
+      },
+      "gpui-m3-suave-noche": {
+        "role": "secondary",
+        "displayName": "gpui-m3, suave de noche",
+        "canonical": "oklch(.78 .08 350)",
+        "tonalRamp": [
+          "oklch(15.0% 0.036 350.0)",
+          "oklch(26.4% 0.056 350.0)",
+          "oklch(37.9% 0.076 350.0)",
+          "oklch(49.3% 0.08 350.0)",
+          "oklch(60.7% 0.08 350.0)",
+          "oklch(72.1% 0.064 350.0)",
+          "oklch(83.6% 0.04 350.0)",
+          "oklch(95.0% 0.02 350.0)"
+        ]
+      },
+      "gpui-m3-acento-noche": {
+        "role": "secondary",
+        "displayName": "gpui-m3, acento de noche",
+        "canonical": "oklch(.82 .13 350)",
+        "tonalRamp": [
+          "oklch(15.0% 0.059 350.0)",
+          "oklch(26.4% 0.091 350.0)",
+          "oklch(37.9% 0.123 350.0)",
+          "oklch(49.3% 0.13 350.0)",
+          "oklch(60.7% 0.13 350.0)",
+          "oklch(72.1% 0.104 350.0)",
+          "oklch(83.6% 0.065 350.0)",
+          "oklch(95.0% 0.033 350.0)"
+        ]
+      },
+      "gpui-m3-forma-noche": {
+        "role": "secondary",
+        "displayName": "gpui-m3, forma de noche",
+        "canonical": "oklch(.74 .19 350)",
+        "tonalRamp": [
+          "oklch(15.0% 0.086 350.0)",
+          "oklch(26.4% 0.133 350.0)",
+          "oklch(37.9% 0.18 350.0)",
+          "oklch(49.3% 0.19 350.0)",
+          "oklch(60.7% 0.19 350.0)",
+          "oklch(72.1% 0.152 350.0)",
+          "oklch(83.6% 0.095 350.0)",
+          "oklch(95.0% 0.048 350.0)"
+        ]
+      },
+      "negro": {
+        "role": "neutral",
+        "displayName": "Negro pill",
+        "canonical": "#0a0a0b",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 286.1)",
+          "oklch(26.4% 0.001 286.1)",
+          "oklch(37.9% 0.002 286.1)",
+          "oklch(49.3% 0.002 286.1)",
+          "oklch(60.7% 0.002 286.1)",
+          "oklch(72.1% 0.002 286.1)",
+          "oklch(83.6% 0.001 286.1)",
+          "oklch(95.0% 0.001 286.1)"
+        ]
+      },
+      "hueso": {
+        "role": "neutral",
+        "displayName": "Hueso",
+        "canonical": "#f4f1ea",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 87.5)",
+          "oklch(26.4% 0.007 87.5)",
+          "oklch(37.9% 0.009 87.5)",
+          "oklch(49.3% 0.01 87.5)",
+          "oklch(60.7% 0.01 87.5)",
+          "oklch(72.1% 0.008 87.5)",
+          "oklch(83.6% 0.005 87.5)",
+          "oklch(95.0% 0.002 87.5)"
+        ]
+      },
+      "marca-punto": {
+        "role": "neutral",
+        "displayName": "Punto de marca",
+        "canonical": "#8f97ff",
+        "tonalRamp": [
+          "oklch(15.0% 0.068 278.5)",
+          "oklch(26.4% 0.105 278.5)",
+          "oklch(37.9% 0.143 278.5)",
+          "oklch(49.3% 0.151 278.5)",
+          "oklch(60.7% 0.151 278.5)",
+          "oklch(72.1% 0.12 278.5)",
+          "oklch(83.6% 0.075 278.5)",
+          "oklch(95.0% 0.038 278.5)"
+        ]
+      },
+      "foco-negro": {
+        "role": "neutral",
+        "displayName": "Foco sobre negro",
+        "canonical": "#a9b0ff",
+        "tonalRamp": [
+          "oklch(15.0% 0.051 279.6)",
+          "oklch(26.4% 0.079 279.6)",
+          "oklch(37.9% 0.107 279.6)",
+          "oklch(49.3% 0.113 279.6)",
+          "oklch(60.7% 0.113 279.6)",
+          "oklch(72.1% 0.09 279.6)",
+          "oklch(83.6% 0.056 279.6)",
+          "oklch(95.0% 0.028 279.6)"
+        ]
+      },
+      "pie-fondo": {
+        "role": "neutral",
+        "displayName": "Pie, fondo",
+        "canonical": "#0b0e27",
+        "tonalRamp": [
+          "oklch(15.0% 0.023 274.8)",
+          "oklch(26.4% 0.036 274.8)",
+          "oklch(37.9% 0.048 274.8)",
+          "oklch(49.3% 0.051 274.8)",
+          "oklch(60.7% 0.051 274.8)",
+          "oklch(72.1% 0.041 274.8)",
+          "oklch(83.6% 0.025 274.8)",
+          "oklch(95.0% 0.013 274.8)"
+        ]
+      },
+      "pie-tinta": {
+        "role": "neutral",
+        "displayName": "Pie, tinta",
+        "canonical": "#dfe5ff",
+        "tonalRamp": [
+          "oklch(15.0% 0.016 275.4)",
+          "oklch(26.4% 0.025 275.4)",
+          "oklch(37.9% 0.034 275.4)",
+          "oklch(49.3% 0.036 275.4)",
+          "oklch(60.7% 0.036 275.4)",
+          "oklch(72.1% 0.029 275.4)",
+          "oklch(83.6% 0.018 275.4)",
+          "oklch(95.0% 0.009 275.4)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Titular de la portada."
+      },
+      "case-name": {
+        "displayName": "Nombre de ficha",
+        "purpose": "Nombre del proyecto en su ficha."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Encabezado de sala."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Subtítulos dentro de una sala."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Explicación junto al encabezado."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Texto corrido."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Botones."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Lo que se copia."
+      }
+    },
+    "shadows": [
+      {
+        "name": "Línea interior",
+        "value": "inset 0 0 0 1.5px var(--linea)",
+        "purpose": "borde del botón secundario."
+      },
+      {
+        "name": "Ventana de demostración",
+        "value": "0 18px 40px #03122a45",
+        "purpose": "ventanas dentro de los equipos de Atic."
+      },
+      {
+        "name": "Celular",
+        "value": "0 40px 70px -20px #1d0e5080",
+        "purpose": "el aparato de Atic para Android."
+      },
+      {
+        "name": "Vidrio de Vlad",
+        "value": "inset 0 0 0 1px #ff8a7d38, 0 30px 60px -10px #1a0002a8",
+        "purpose": "la isla de vidrio, junto con un desenfoque de 22px."
+      }
+    ],
+    "motion": [
+      {
+        "name": "rapido",
+        "value": "420ms linear(0, .086, .281, .507, .715, .881, .995, 1.062, 1.091, 1.093, 1.08, 1.059, 1.038, 1.02, 1.006, .997, .993, .991, .992, .993, .995, .997, .999, 1, 1, 1.001, 1)",
+        "purpose": "Radio, escala y respuestas pequeñas."
+      },
+      {
+        "name": "rapido-respaldo",
+        "value": "420ms cubic-bezier(.2, 1.4, .4, 1)",
+        "purpose": "Sin soporte de linear()."
+      },
+      {
+        "name": "normal",
+        "value": "476ms linear(0, .053, .173, .321, .469, .604, .718, .81, .88, .931, .966, .99, 1.004, 1.011, 1.015, 1.015, 1.014, 1.012, 1.01, 1.007, 1.005, 1.004, 1.003, 1.002, 1.001, 1, 1)",
+        "purpose": "Pill, paneles e islas que cambian de tamaño."
+      },
+      {
+        "name": "normal-respaldo",
+        "value": "476ms cubic-bezier(.2, 1.1, .3, 1)",
+        "purpose": "Sin soporte de linear()."
+      },
+      {
+        "name": "lento",
+        "value": "656ms linear(0, .053, .173, .321, .469, .604, .718, .81, .88, .931, .966, .99, 1.004, 1.011, 1.015, 1.015, 1.014, 1.012, 1.01, 1.007, 1.005, 1.004, 1.003, 1.002, 1.001, 1, 1)",
+        "purpose": "Resorte lento de la librería; en JavaScript mueve el giro de la isla."
+      },
+      {
+        "name": "lento-respaldo",
+        "value": "656ms cubic-bezier(.2, 1.05, .3, 1)",
+        "purpose": "Sin soporte de linear()."
+      },
+      {
+        "name": "color",
+        "value": ".2s",
+        "purpose": "Cambios de color de fondo y texto."
+      },
+      {
+        "name": "onda-tema",
+        "value": "1.15s cubic-bezier(.35, 0, .25, 1)",
+        "purpose": "Trama de puntos al cambiar de tema; se quita con movimiento reducido."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "copia",
+        "value": "480px"
+      },
+      {
+        "name": "pill",
+        "value": "34rem"
+      },
+      {
+        "name": "taller-gpui-m3",
+        "value": "700px"
+      },
+      {
+        "name": "portada",
+        "value": "760px"
+      },
+      {
+        "name": "salas",
+        "value": "900px"
+      },
+      {
+        "name": "gpui-m3",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Botón lleno",
+      "kind": "button",
+      "refersTo": "button-llena",
+      "description": "La acción principal de una sala.",
+      "html": "<button class=\"ds-llena\">Ver lo que hago</button>",
+      "css": ".ds-llena{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:3.25rem;padding:.7rem 1.5rem;border:0;border-radius:1.7rem;font:650 1.03rem/1.15 var(--texto);cursor:pointer;transition:border-radius var(--rapido),transform var(--rapido),background-color .2s,color .2s;background:var(--tinta);color:var(--fondo);} .ds-llena:hover{border-radius:1.1rem;background:color-mix(in oklab,var(--tinta) 88%,var(--fondo))} .ds-llena:active{border-radius:.7rem;transform:scale(.97)} .ds-llena:focus-visible{outline:3px solid var(--acento);outline-offset:3px}"
+    },
+    {
+      "name": "Botón de línea",
+      "kind": "button",
+      "refersTo": "button-linea",
+      "description": "La acción secundaria, junto al botón lleno.",
+      "html": "<button class=\"ds-linea\">Escríbeme</button>",
+      "css": ".ds-linea{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:3.25rem;padding:.7rem 1.5rem;border:0;border-radius:1.7rem;font:650 1.03rem/1.15 var(--texto);cursor:pointer;transition:border-radius var(--rapido),transform var(--rapido),background-color .2s,color .2s;background:none;color:var(--tinta);box-shadow:inset 0 0 0 1.5px var(--linea);} .ds-linea:hover{border-radius:1.1rem;background:color-mix(in oklab,var(--tinta) 15%,transparent)} .ds-linea:active{border-radius:.7rem;transform:scale(.97)} .ds-linea:focus-visible{outline:3px solid var(--acento);outline-offset:3px}"
+    },
+    {
+      "name": "Botón de opción",
+      "kind": "button",
+      "refersTo": "button-velo",
+      "description": "Elegir entre opciones de una demostración.",
+      "html": "<div class=\"ds-opciones\"><button class=\"ds-velo\" aria-pressed=\"true\">Normal</button> <button class=\"ds-velo\" aria-pressed=\"false\">Lento</button></div>",
+      "css": ".ds-opciones{display:flex;gap:.4rem} .ds-velo{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:3.25rem;padding:.7rem 1.5rem;border:0;border-radius:1.7rem;font:650 1.03rem/1.15 var(--texto);cursor:pointer;transition:border-radius var(--rapido),transform var(--rapido),background-color .2s,color .2s;background:var(--velo);color:var(--tinta);} .ds-velo:hover{border-radius:1.1rem;background:color-mix(in oklab,var(--tinta) 15%,transparent)} .ds-velo:active{border-radius:.7rem;transform:scale(.97)} .ds-velo:focus-visible{outline:3px solid var(--acento);outline-offset:3px} .ds-velo[aria-pressed=\"true\"]{background:var(--tinta);color:var(--fondo);border-radius:.9rem}"
+    },
+    {
+      "name": "Texto que se copia",
+      "kind": "chip",
+      "refersTo": "copia",
+      "description": "Un comando o un correo que se copia al tocarlo.",
+      "html": "<button class=\"ds-copia\"><span>cargo add gpui-m3</span><b>Copiar</b></button>",
+      "css": ".ds-copia{display:inline-flex;align-items:center;gap:.8rem;max-width:100%;min-height:3.25rem;padding:.7rem 1.1rem .7rem 1.3rem;border:0;border-radius:1.1rem;background:var(--velo);color:var(--tinta);font:500 .95rem/1.3 var(--codigo);text-align:left;cursor:pointer;transition:border-radius var(--rapido),background-color .2s} .ds-copia b{font:650 .92rem/1 var(--texto);color:var(--acento)} .ds-copia:hover{background:color-mix(in oklab,var(--tinta) 15%,transparent)} .ds-copia:active{border-radius:.6rem} .ds-copia:focus-visible{outline:3px solid var(--acento);outline-offset:3px}"
+    },
+    {
+      "name": "Pill",
+      "kind": "nav",
+      "refersTo": "pill",
+      "description": "La navegación fija de todas las páginas, cerrada.",
+      "html": "<nav class=\"ds-pill\"><b class=\"ds-marca\">chrsx3<i></i></b><button class=\"ds-abre\"><svg viewBox=\"0 0 24 24\" width=\"17\" height=\"17\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"m16 16 4.5 4.5\"/></svg>Inicio</button><button class=\"ds-tema\" aria-label=\"Cambiar a oscuro\"><svg viewBox=\"0 0 24 24\" width=\"19\" height=\"19\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z\"/></svg></button></nav>",
+      "css": ".ds-pill{display:inline-flex;align-items:center;gap:.25rem;height:3.1rem;padding:0 .55rem;border-radius:0 0 1.55rem 1.55rem;background:var(--negro);color:var(--hueso)} .ds-marca{padding:.9rem .5rem .9rem .75rem;font:850 1.12rem/1 var(--titular);letter-spacing:-.02em} .ds-marca i{display:inline-block;width:.34em;height:.34em;margin-left:.1em;border-radius:50%;background:#8f97ff} .ds-abre,.ds-tema{border:0;color:inherit;cursor:pointer;transition:border-radius var(--rapido),background-color .2s} .ds-abre{display:flex;align-items:center;gap:.5rem;height:2.75rem;margin-inline:-.275rem;padding:0 .9rem 0 .7rem;border:.275rem solid transparent;border-radius:1.375rem;background:#ffffff1c padding-box;font:550 .95rem/1 var(--texto)} .ds-tema{display:grid;place-items:center;width:2.75rem;height:2.75rem;border-radius:1.375rem;background:none} .ds-abre:hover,.ds-tema:hover{background-color:#ffffff30;border-radius:.9rem} .ds-abre:focus-visible,.ds-tema:focus-visible{outline:3px solid #a9b0ff;outline-offset:-2px}"
+    },
+    {
+      "name": "Lanzador",
+      "kind": "input",
+      "refersTo": "pill-input",
+      "description": "El campo de la pill abierta y sus opciones.",
+      "html": "<div class=\"ds-lanza\"><input class=\"ds-campo\" aria-label=\"Buscar\" placeholder=\"Ir a una sala, hacer algo o calcular\"><button class=\"ds-opcion ds-elegida\"><i style=\"background:#6fe0a4\"></i>Atic</button><button class=\"ds-opcion\"><i style=\"background:#ffa748\"></i>Pet Float</button></div>",
+      "css": ".ds-lanza{max-width:33rem;padding:.7rem;border-radius:0 0 1.8rem 1.8rem;background:var(--negro);color:var(--hueso);font-family:var(--texto)} .ds-campo{box-sizing:border-box;width:100%;height:3.1rem;margin-bottom:.5rem;padding:0 1.1rem;border:0;border-radius:1rem;background:#ffffff16;color:inherit;font:450 1.1rem var(--texto);caret-color:#a9b0ff;outline:none} .ds-campo::placeholder{color:#b9b6af;opacity:1} .ds-opcion{display:flex;align-items:center;gap:.85rem;width:100%;min-height:2.75rem;padding:.4rem .9rem;border:0;border-radius:.8rem;background:none;color:inherit;font:550 1.0625rem var(--texto);cursor:pointer} .ds-opcion i{width:1.05rem;height:1.05rem;border-radius:38%} .ds-elegida,.ds-opcion:hover{background:var(--hueso);color:var(--negro)} .ds-opcion:focus-visible{outline:3px solid #a9b0ff;outline-offset:-2px}"
+    },
+    {
+      "name": "Marco",
+      "kind": "card",
+      "refersTo": "marco",
+      "description": "Una captura con su pie de foto.",
+      "html": "<figure class=\"ds-figura\"><div class=\"ds-marco\"></div><figcaption>Pie de foto</figcaption></figure>",
+      "css": ".ds-figura{width:20rem;max-width:100%;margin:0;font:450 1.0625rem/1.55 var(--texto)} .ds-marco{aspect-ratio:16/10;border-radius:16px;overflow:clip;background:var(--velo)} .ds-figura figcaption{margin-top:.7rem;color:var(--suave)}"
+    },
+    {
+      "name": "Deslizador",
+      "kind": "input",
+      "description": "El tamaño del punto en Halftone Studio.",
+      "html": "<label class=\"ds-desliza\">Tamaño del punto<input type=\"range\" min=\"7\" max=\"22\" value=\"12\"></label>",
+      "css": ".ds-desliza{display:flex;align-items:center;gap:1rem;color:var(--tinta);font:600 1.0625rem var(--texto)} .ds-desliza input{appearance:none;-webkit-appearance:none;width:12rem;height:2.75rem;background:none;cursor:pointer} .ds-desliza input::-webkit-slider-runnable-track{height:1rem;border-radius:.5rem;background:color-mix(in oklab,var(--tinta) 24%,var(--fondo))} .ds-desliza input::-moz-range-track{height:1rem;border-radius:.5rem;background:color-mix(in oklab,var(--tinta) 24%,var(--fondo))} .ds-desliza input::-webkit-slider-thumb{-webkit-appearance:none;width:.5rem;height:2.4rem;margin-top:-.7rem;border-radius:.25rem;background:var(--tinta)} .ds-desliza input::-moz-range-thumb{width:.5rem;height:2.4rem;border:0;border-radius:.25rem;background:var(--tinta)} .ds-desliza input:focus-visible{outline:3px solid var(--acento);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Esta página usa mis herramientas",
+    "overview": "El sitio está hecho con lo que muestra. La portada es la isla de Pet Float en píxeles, la navegación es la pill negra de Atic, los botones se mueven con los resortes de gpui-m3 y el tema cambia con una trama de puntos como las de Halftone Studio. Cada proyecto ocupa una sala: una franja a sangre con el color completo de su producto y algo que se puede tocar.\n\nLo que une salas tan distintas es poco y constante: una tipografía redonda y muy pesada, la misma anatomía de botón, los mismos márgenes y una pieza negra que no cambia con el tema. El color y la demostración son de cada sala; la forma y el movimiento son de todas.",
+    "keyCharacteristics": [
+      "Salas a sangre, una tras otra, cada una con cuatro colores propios para el día y para la noche.",
+      "Titulares enormes, redondos y pesados; texto corto al lado o debajo.",
+      "Superficies planas y negro para lo que imita un aparato o la pill.",
+      "Píxeles sin suavizar en la isla y las mascotas; trazos vectoriales limpios en el resto.",
+      "Resortes con rebote breve; todo lo interactivo cambia de forma al tocarlo."
+    ],
+    "rules": [
+      {
+        "name": "The Sala Completa Rule",
+        "body": "Cada sala define fondo, tinta, suave y acento, de día y de noche. Los componentes usan esas cuatro variables y no saben en qué sala están.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinta Manda Rule",
+        "body": "El botón lleno invierte tinta y fondo. El acento queda para el foco, la palabra «Copiar» y las marcas de estado; no rellena botones.",
+        "section": "colors"
+      },
+      {
+        "name": "The Contraste Rule",
+        "body": "Tinta y suave pasan 4.5:1 sobre su fondo en todas las salas y en los dos temas. Una sala nueva cumple lo mismo antes de publicarse.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tracking Cero Rule",
+        "body": "Los encabezados principales llevan `letter-spacing: 0`; el peso ya los junta. Los títulos menores se abren apenas (0.014 a 0.018em) para que no se empasten. Hay dos ajustes propios: gpui-m3 abre su nombre a 0.03em, y los titulares de la portada y Contacto, armados letra a letra, llevan un margen de -0.022em entre ellas.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sin Antetítulo Rule",
+        "body": "El encabezado abre la sala solo. No lleva etiqueta, número ni categoría encima.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono es Código Rule",
+        "body": "La monoespaciada es para comandos y texto que se copia. La boleta de la demostración de Android también la usa, porque imita papel impreso. Nunca para rótulos ni para dar aire técnico.",
+        "section": "typography"
+      },
+      {
+        "name": "The Sombra de Objeto Rule",
+        "body": "Solo proyecta sombra lo que representa un objeto: una ventana, un celular o el vidrio de Vlad. La interfaz del sitio queda plana.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Vidrio es de Vlad Rule",
+        "body": "El desenfoque de fondo pertenece a Vlad porque su producto es así. Ninguna otra sala lo usa.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Se Cuadra al Tocar Rule",
+        "body": "La respuesta de un control es de forma: el radio baja con el resorte rápido. Al apretar, el botón además se encoge a 0.97.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Píxel Entero Rule",
+        "body": "El arte en píxeles se amplía sin suavizar y a un número entero de píxeles físicos por píxel de arte. Así lo hacen la isla y la mascota que pasea por la página cuando está en reposo o caminando.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do definir los cuatro colores de una sala nueva para el día y la noche, y comprobar 4.5:1 en tinta y suave.",
+      "Do usar los tres resortes comunes para forma y posición, y 0.2s para el color.",
+      "Do dejar que el nombre del proyecto sea lo más grande de su sala.",
+      "Do rotular como demostración lo que imita un producto sin serlo.",
+      "Do dar a cada animación una versión para movimiento reducido, y a cada escena WebGL una imagen fija.",
+      "Do dibujar los íconos nuevos en la retícula de 24 con trazo de 2 y puntas redondas.",
+      "Do ampliar el arte en píxeles a escala entera y sin suavizar."
+    ],
+    "donts": [
+      "Don't poner antetítulos, números ni categorías sobre los encabezados.",
+      "Don't usar la monoespaciada para rótulos, fechas o datos.",
+      "Don't apretar el `letter-spacing` de los encabezados.",
+      "Don't agregar sombras a botones, marcos o fichas.",
+      "Don't llevar el color de una sala a otra; la excepción es la transición entre Pet Float y Vlad, donde la sangre sube sobre el naranja.",
+      "Don't usar librerías de íconos ni caracteres como íconos.",
+      "Don't pedir fuentes ni archivos a otros dominios."
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+---
+/* Sala de Pet Float: doce mascotas reales en 3D. La elegida se gira con el dedo y se suelta en la página. */
+import Icono from '../Icono.astro'
+import type { Project } from '../../data/site'
+import type { UI } from '../../i18n/ui'
+const { t, p } = Astro.props as { t: UI['home']['petfloat']; p: Project }
+const ids = Object.keys(t.nombres)
+---
+<section class="sala" id="pet-float" data-sala="pet-float" data-nombre="Pet Float" aria-labelledby="h-pet">
+  <div class="dos">
+    <div class="dice">
+      <h2 id="h-pet" data-piso="letras">Pet Float</h2>
+      <p class="lede">{t.lede}</p>
+      <div class="fila">
+        <button type="button" class="b b-llena" id="pet-suelta"><Icono n="huella" />{t.soltar}</button>
+        <a class="b b-linea" href={p.url} target="_blank" rel="noopener">{t.play}</a>
+      </div>
+      <p class="aviso">{t.aviso}</p>
+    </div>
+    <div class="mesa">
+      <canvas id="pet-mesa" width="64" height="64" role="img" aria-label={t.nombres.gato_naranja}></canvas>
+      <p><strong id="pet-nombre">{t.nombres.gato_naranja}</strong><span>{t.girar}</span></p>
+    </div>
+  </div>
+  <div class="fila-pets" role="radiogroup" aria-label={t.elige} id="pet-fila">
+    <i class="pasto" aria-hidden="true" data-piso></i>
+    {ids.map((id, i) => (
+      <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-pet={id} aria-label={t.nombres[id]} title={t.nombres[id]}>
+        <canvas width="92" height="92" aria-hidden="true"></canvas>
+      </button>
+    ))}
+  </div>
+</section>
+<style>
+  .sala { padding-bottom: 0; overflow: clip; }
+  .dos { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; }
+  h2 { font-size: clamp(3.4rem, 9.500vw, 9rem); }
+  .lede { margin: 1.8rem 0 2rem; }
+  .aviso { margin-top: 1.4rem; max-width: 34em; color: var(--suave); }
+  .mesa { display: grid; justify-items: center; }
+  .mesa canvas { width: min(100%, 38rem); aspect-ratio: 1; margin: -6% 0 .5rem; image-rendering: pixelated; cursor: grab; touch-action: pan-y; }
+  .mesa canvas:active { cursor: grabbing; }
+  .mesa p { display: grid; justify-items: center; gap: .1rem; position: relative; }
+  .mesa strong { font: 780 1.7rem/1.1 var(--titular); letter-spacing: .014em; }
+  .mesa span { color: var(--suave); }
+  .fila-pets { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); margin: clamp(2.5rem, 6vw, 5rem) calc(var(--margen) * -1) 0; padding: 0 calc(var(--margen) * .7); border-bottom: 1.1rem solid #58913d; }
+  .pasto { position: absolute; inset: 78% 0 0; background: #79c05a; }
+  :global([data-theme='dark']) .fila-pets { border-color: #1c3a20; }
+  :global([data-theme='dark']) .pasto { background: #2c5a34; }
+  .fila-pets button { position: relative; display: grid; justify-items: center; height: clamp(5rem, 9vw, 9.500rem); overflow: visible; -webkit-tap-highlight-color: transparent; }
+  .fila-pets canvas { position: absolute; bottom: -31%; width: clamp(8.500rem, 13vw, 14rem); max-width: none; aspect-ratio: 1; image-rendering: pixelated; pointer-events: none; transform-origin: 50% 70%; transition: transform var(--rapido); }
+  .fila-pets button:hover canvas { transform: translateY(-7%); }
+  .fila-pets button:active canvas { transform: scale(1.08, .86); }
+  .fila-pets button[aria-checked='true']::after { content: ''; position: absolute; bottom: -.72rem; width: 1.9rem; height: .36rem; border-radius: 1rem; background: #fff; }
+  .fila-pets :focus-visible { outline-offset: -4px; }
+  @media (max-width: 899px) {
+    .dos { grid-template-columns: minmax(0, 1fr); }
+    .fila-pets, :global([data-theme='dark']) .fila-pets { grid-template-columns: repeat(4, minmax(0, 1fr)); row-gap: 1.6rem; border: 0; padding-bottom: 2.4rem; }
+    .fila-pets button { height: 6.500rem; }
+    .pasto { display: none; }
+    .fila-pets canvas { bottom: -4%; width: 11.5rem; }
+    .fila-pets button[aria-checked='true']::after { bottom: 1.5rem; background: var(--tinta); }
+  }
+</style>
+<script>
+  import '../../scripts/mascotas'
+</script>

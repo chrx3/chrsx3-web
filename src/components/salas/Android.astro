@@ -1,0 +1,118 @@
+---
+/* Sala de Atic para Android: un celular con la isla de verdad en DOM y tres cosas que pasan en ella. */
+import { Picture } from 'astro:assets'
+import Icono from '../Icono.astro'
+import type { Project } from '../../data/site'
+import { pathFor, type Lang, type UI } from '../../i18n/ui'
+const { t, p, lang } = Astro.props as { t: UI['home']['android']; p: Project; lang: Lang }
+const fotos = [{ src: p.shot, caption: p.shotNote ?? p.name }, ...(p.gallery ?? [])]
+---
+<section class="sala" id="atic-android" data-sala="atic-android" data-nombre={p.name} aria-labelledby="h-android">
+  <div class="dos">
+    <div class="dice">
+      <h2 id="h-android" data-piso="letras">{p.name}</h2>
+      <p class="lede">{t.lede}</p>
+      <div class="prueba">
+        <h3 id="h-demos">{t.demos}</h3>
+        <div class="fila" role="group" aria-labelledby="h-demos" id="demos">
+          <button type="button" class="b b-velo" data-demo="permiso" aria-pressed="true">{t.permiso}</button>
+          <button type="button" class="b b-velo" data-demo="musica" aria-pressed="false">{t.musica}</button>
+          <button type="button" class="b b-velo" data-demo="boleta" aria-pressed="false">{t.boleta}</button>
+        </div>
+        <p class="suave">{t.nota}</p>
+      </div>
+      <div class="fila final">
+        <a class="b b-llena" href={p.url}>{t.acceso}</a>
+        <a class="b b-linea" href={pathFor(lang, `/trabajo/${p.slug}/`)}>{t.ficha}</a>
+      </div>
+      <p class="suave">{t.estado}</p>
+    </div>
+
+    <div class="celu" data-piso>
+      <div class="cara">
+        <div class="hora" aria-hidden="true"><span>9:41</span><span>84 %</span></div>
+        <div class="isla" id="isla-android" data-estado="permiso" data-hecho={t.hecho} data-negado={t.negado} data-pausa={t.pausa} data-play={t.play}>
+          <i class="lente" aria-hidden="true"></i>
+          <div class="cosa permiso">
+            <p class="quien"><span>{t.agente}</span><b>{t.permisoTag}</b></p>
+            <p class="pide" role="status">{t.quiere}</p>
+            <code>sala --color <span data-color>#ffc2dd</span></code>
+            <div class="par"><button type="button" class="b" data-permiso="no">{t.denegar}</button><button type="button" class="b" data-permiso="si">{t.permitir}</button></div>
+          </div>
+          <div class="cosa musica">
+            <p class="letra-c">{t.letra.map((l) => <span>{l}</span>)}</p>
+            <div class="pista"><div><strong>{t.cancion}</strong><small>{t.artista}</small></div>
+              <button type="button" class="b" data-toca aria-label={t.pausa}><Icono n="pausa" /><Icono n="play" /></button></div>
+            <svg class="onda" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d={`M0 8 ${Array.from({ length: 24 }, (_, i) => `q6.250 ${i % 2 ? 10 : -10} 12.500 0`).join(' ')}`} /></svg>
+          </div>
+        </div>
+        <div class="boleta" aria-hidden="true">
+          <p><span>{t.boletaFila}</span><span>{p.name}</span></p>
+          <p><span>{t.total}</span><b>{t.gratis}</b></p>
+          <p class="nota">{t.boletaNota}</p>
+        </div>
+        <p class="grande" aria-hidden="true">9:41</p>
+      </div>
+    </div>
+  </div>
+  <ul class="tira" tabindex="0" aria-label={t.capturas} data-piso>
+    {fotos.map((f) => (
+      <li><figure><Picture src={f.src} formats={['avif']} fallbackFormat="webp" widths={[320, 540]} sizes="260px" alt={f.caption} loading="lazy" /><figcaption>{f.caption}</figcaption></figure></li>
+    ))}
+  </ul>
+</section>
+<style>
+  .sala { transition: background-color .6s; overflow: clip; }
+  .dos { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem clamp(2rem, 6vw, 7rem); align-items: center; }
+  h2 { max-width: 8em; }
+  .lede { margin-top: 1.8rem; }
+  .prueba { margin: 2.6rem 0; }
+  .prueba .fila { margin: 1rem 0; }
+  .final { margin-bottom: 1rem; }
+  .celu { justify-self: center; width: min(100%, 23.5rem); padding: 11px; border-radius: 3.4rem; background: #0a0a0b; box-shadow: 0 40px 70px -20px #1d0e5080; }
+  .cara { position: relative; aspect-ratio: 9 / 18.500; border-radius: 2.8rem; overflow: clip; color: #f4f1ea; background: radial-gradient(90% 50% at 85% 25%, #1f6a5c, #0000), radial-gradient(90% 45% at 10% 62%, #8a3d2c, #0000), radial-gradient(90% 40% at 60% 100%, #29407c, #0000), #0e0f14; }
+  .hora { display: flex; justify-content: space-between; padding: .95rem 1.6rem; font-weight: 600; font-size: .85rem; }
+  .grande { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; font: 800 5.4rem/1 var(--titular); }
+  .isla { position: absolute; z-index: 2; top: .5rem; left: 50%; width: 9rem; height: 2.3rem; transform: translateX(-50%); border-radius: 1.9rem; background: #000; overflow: clip; transition: width var(--normal), height var(--normal), border-radius var(--normal); }
+  .isla[data-estado='permiso'] { width: 95%; height: 14.6rem; }
+  .isla[data-estado='musica'] { width: 95%; height: 16.4rem; }
+  .isla[data-estado='boleta'] { width: 13rem; }
+  .lente { position: absolute; top: .72rem; left: 50%; width: .85rem; height: .85rem; margin-left: -.42rem; border-radius: 50%; background: #15161c; box-shadow: inset 0 0 0 2px #23252f; }
+  .cosa { position: absolute; inset: 2.5rem 1rem 1rem; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: scale(.94); transition: opacity .15s, visibility .15s, transform var(--normal); }
+  [data-estado='permiso'] .permiso, [data-estado='musica'] .musica { opacity: 1; visibility: visible; transform: none; transition-delay: .1s; }
+  .quien { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: #c9c5bb; }
+  .quien b { padding: .2rem .65rem; border-radius: 1rem; background: #4a3210; color: #ffbf66; font-weight: 600; }
+  .pide { margin: .45rem 0; font-weight: 620; }
+  .permiso code { padding: .55rem .8rem; border-radius: .75rem; background: #1d1c1a; font-size: .85rem; }
+  .par { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: auto; }
+  .isla .b { min-height: 2.75rem; padding: .3rem .8rem; background: #2a2823; }
+  .isla .b[data-permiso='si'], .isla [data-toca] { background: #ff9f2e; color: #241300; }
+  .isla :focus-visible { outline-color: #ffbf66; }
+  .letra-c { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .15rem; text-align: center; font-weight: 550; color: #8d8a83; }
+  .letra-c span { transition: color .3s, font-size var(--normal); font-size: .92rem; }
+  .letra-c span.va { color: #fff; font-size: 1.22rem; font-weight: 700; }
+  .pista { display: flex; justify-content: space-between; align-items: center; }
+  .pista small { display: block; color: #c9c5bb; font-size: .85rem; }
+  .isla [data-toca] { width: 3.2rem; min-height: 3.2rem; padding: 0; border-radius: 1.05rem; }
+  [data-toca] :global(svg:last-child), .parada [data-toca] :global(svg:first-child) { display: none; }
+  .parada [data-toca] :global(svg:last-child) { display: block; }
+  .onda { width: 100%; height: 15px; margin-top: .6rem; }
+  .onda path { fill: none; stroke: #ff9f2e; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+  .musica .onda path { animation: corre 1.2s linear infinite; }
+  .isla:not([data-estado='musica']) .onda path, .parada .onda path { animation-play-state: paused; }
+  @keyframes corre { to { transform: translateX(-25px); } }
+  .boleta { position: absolute; z-index: 1; top: 2.4rem; left: 50%; width: 11rem; padding: 1.5rem 1rem 1.6rem; background: #fffdf6; color: #1b1a17; font: 500 .82rem/1.7 var(--codigo); transform: translate(-50%, -135%); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), 94% 100%, 88% calc(100% - 7px), 82% 100%, 76% calc(100% - 7px), 70% 100%, 64% calc(100% - 7px), 58% 100%, 52% calc(100% - 7px), 46% 100%, 40% calc(100% - 7px), 34% 100%, 28% calc(100% - 7px), 22% 100%, 16% calc(100% - 7px), 10% 100%, 4% calc(100% - 7px), 0 100%); }
+  .boleta p { display: flex; justify-content: space-between; gap: .6rem; }
+  .boleta p span:last-child { text-align: right; line-height: 1.3; padding-top: .2rem; }
+  .boleta b { font-size: 1.1rem; }
+  .boleta .nota { justify-content: center; margin-top: .4rem; font-size: .7rem; }
+  [data-estado='boleta'] + .boleta { transform: translate(-50%, 0) rotate(-1.500deg); transition: transform 1.5s steps(14); }
+  .tira { display: flex; gap: 1.1rem; margin: var(--aire) calc(var(--margen) * -1) 0; padding: 4px var(--margen) 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--margen); scrollbar-width: thin; }
+  .tira li { flex: none; width: 15.500rem; scroll-snap-align: start; }
+  .tira :global(img) { border-radius: 1.6rem; }
+  .tira figcaption { margin-top: .7rem; font-size: .95rem; line-height: 1.35; color: var(--suave); }
+  @media (max-width: 899px) { .dos { grid-template-columns: minmax(0, 1fr); } .celu { width: min(100%, 20.500rem); } .tira li { width: 13rem; } }
+</style>
+<script>
+  import '../../scripts/android'
+</script>

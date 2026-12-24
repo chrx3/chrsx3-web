@@ -1,0 +1,66 @@
+---
+import { Image } from 'astro:assets'
+import dia from '../../assets/isla/dia.webp'
+import noche from '../../assets/isla/noche.webp'
+import Icono from '../Icono.astro'
+import Letras from '../Letras.astro'
+import type { UI } from '../../i18n/ui'
+const { t } = Astro.props as { t: UI['home']['inicio'] }
+---
+<section class="portada" data-portada data-sala="mar" data-nombre={t.nombre} id="inicio">
+  <canvas aria-hidden="true"></canvas>
+  <div class="fija">
+    <Image class="dia" src={dia} alt={t.alt} loading="lazy" />
+    <Image class="noche" src={noche} alt={t.alt} loading="lazy" />
+  </div>
+  <h1 data-letras><Letras trozos={t.h1} /></h1>
+  <div class="hueco" data-hueco></div>
+  <div class="dice">
+    <p>{t.sub}</p>
+    <div class="fila">
+      <a class="b b-llena" href="#atic">{t.ver}</a>
+      <a class="b b-linea" href="#contacto">{t.escribir}</a>
+    </div>
+  </div>
+  <div class="mandos" role="group" aria-label={t.controles} data-mandos>
+    <button type="button" class="b b-icono" data-izquierda aria-label={t.izquierda}><Icono n="izquierda" /></button>
+    <button type="button" class="b b-icono" data-derecha aria-label={t.derecha}><Icono n="derecha" /></button>
+    <button type="button" class="b" data-estacion {...Object.fromEntries(Object.entries(t.estaciones).map(([k, v]) => [`data-${k}`, v]))} title={t.estacion}><Icono n="estacion" /><span>{t.estaciones.verano}</span></button>
+    <button type="button" class="b" data-mascota data-soltar={t.soltar} data-guardar={t.guardar}><Icono n="huella" /><span>{t.soltar}</span></button>
+  </div>
+</section>
+<div class="paseo"><div class="mascota" hidden><canvas aria-hidden="true"></canvas><button type="button" aria-label={t.mascota}></button></div></div>
+<style>
+  .portada { position: relative; isolation: isolate; display: grid; grid-template: auto 1fr auto / minmax(0, 1fr) auto; min-height: min(100svh, 84rem); padding: calc(3.1rem + clamp(1.2rem, 3.6vh, 2.6rem)) var(--margen) clamp(1.5rem, 4.5vh, 3rem); overflow: clip; }
+  .portada > canvas { position: absolute; z-index: -1; inset: 0 auto auto 0; max-width: none; image-rendering: pixelated; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+  /* Hasta que la isla está lista, el lienzo sería un rectángulo negro */
+  :global(html:not(.hay-isla)) .portada > canvas { visibility: hidden; }
+  .portada > canvas:active { cursor: grabbing; }
+  h1 { grid-column: 1 / -1; justify-self: start; font-size: clamp(3rem, min(7.6vw, 13.4vh), 8rem); font-weight: 880; letter-spacing: 0; line-height: .97; pointer-events: none; }
+  h1 :global(.letra) { margin-right: -.022em; }
+  .hueco { grid-column: 1 / -1; pointer-events: none; }
+  .dice { max-width: 28.5rem; }
+  .dice p { font-size: clamp(1.04rem, 1.2vw, 1.2rem); font-weight: 520; line-height: 1.42; margin-bottom: 1.3rem; text-shadow: 0 0 .2em var(--fondo), 0 0 .4em var(--fondo), 0 0 .7em var(--fondo), 0 0 1em var(--fondo); }
+  .mandos { align-self: end; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; padding: .35rem; border-radius: 2.05rem; background: var(--negro); color: var(--hueso); }
+  .mandos .b { min-height: 2.9rem; padding-inline: 1rem; font-size: .98rem; }
+  .mandos .b-icono { width: 2.9rem; padding: 0; }
+  .mandos .b:hover { background: #ffffff24; }
+  .fija { display: none; }
+  .fija img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 60%; }
+  :global(.sin-isla) .fija, :global(html:not(.js)) .fija { display: block; position: absolute; inset: 0; z-index: -1; }
+  :global([data-theme='dark']) .dia, :global(html:not([data-theme='dark'])) .noche { display: none; }
+  :global(html:not(.js)) .mandos { display: none; }
+  @media (max-width: 759px) {
+    .portada { grid-template: auto minmax(20rem, 1fr) auto auto / minmax(0, 1fr); padding-top: 4.4rem; gap: 0; }
+    h1 { font-size: clamp(2.6rem, 12.9vw, 5rem); line-height: .95; }
+    .dice { grid-row: 4; padding-top: 1.1rem; }
+    .dice .b { flex: 1 1 auto; padding-inline: 1.1rem; white-space: nowrap; }
+    .mandos { grid-row: 3; justify-self: center; flex-wrap: nowrap; }
+    .mandos .b { padding-inline: .9rem; font-size: .95rem; min-height: 2.75rem; white-space: nowrap; }
+    .mandos [data-estacion] span { display: none; }
+    .mandos .b-icono { width: 2.75rem; padding: 0; flex: none; }
+  }
+</style>
+<script>
+  import '../../scripts/portada'
+</script>

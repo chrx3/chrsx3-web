@@ -1,9 +1,12 @@
 ---
-/* La ficha de un proyecto, en cualquier idioma. La renderizan
+/* La ficha de un proyecto, en cualquier idioma, con el color de su sala. La renderizan
    src/pages/trabajo/[slug].astro (es) y src/pages/en/trabajo/[slug].astro (en). */
+import Copia from './Copia.astro'
 import { Picture } from 'astro:assets'
 import Base from '../layouts/Base.astro'
+import Icono from './Icono.astro'
 import { getSite } from '../data/site.en'
+import { salas } from '../data/salas'
 import { ui, fill, pathFor, type Lang } from '../i18n/ui'
 
 interface Props {
@@ -12,188 +15,156 @@ interface Props {
 }
 
 const { lang, slug } = Astro.props
-const t = ui[lang]
-const c = t.case
+const c = ui[lang].case
 const { work } = getSite(lang)
-
 const i = work.findIndex((w) => w.slug === slug)
 const project = work[i]
 /* El siguiente da la vuelta al final: la ficha nunca queda sin salida */
 const next = work[(i + 1) % work.length]
+const sala = (s: string) => (salas.some((x) => x.id === s) ? s : 'base')
 
 /* Solo se listan los datos que estén escritos en site.ts. Sin relleno. */
 const facts = [
   { k: project.hostLabel ?? c.site, v: project.host },
   project.year && { k: c.year, v: project.year },
   project.role && { k: c.role, v: project.role },
-  project.stack?.length && { k: c.stack, v: project.stack.join(' · ') },
+  project.stack?.length && { k: c.stack, v: project.stack.join(', ') },
 ].filter(Boolean) as { k: string; v: string }[]
 
-const title = `${project.name} — ${project.tag} · Christian Alcántara`
 const cta = project.cta ?? fill(c.open, { host: project.host })
-const shotNote = project.shotNote ?? c.shotNote
 const external = !project.url.startsWith('mailto:')
 const ext = { target: '_blank', rel: 'noopener' }
-const isPortrait = (img: ImageMetadata) => img.height > img.width
-const home = pathFor(lang, '/')
-
-const nav = [
-  { href: `${home}#atic`, label: t.nav.atic },
-  { href: `${home}#proyectos`, label: t.nav.projects },
-  { href: `${home}#clientes`, label: t.nav.clients, optional: true },
-  { href: `${home}#contacto`, label: t.nav.contact, cta: true },
-]
+/* Un celular va de pie y entero; la captura completa de un sitio se recorre dentro de su marco */
+const dePie = (img: ImageMetadata) => img.height > img.width && img.width < 1000
+const larga = (img: ImageMetadata) => img.height > img.width && img.width >= 1000
+const fotos = [{ src: project.shot, caption: project.shotNote ?? c.shotNote, principal: true }, ...(project.gallery ?? []).map((g) => ({ ...g, principal: false }))]
+const verticales = fotos.every((f) => dePie(f.src))
 ---
 
 <Base
-  title={title}
+  title={`${project.name} — ${project.tag} · Christian Alcántara`}
   ogTitle={`${project.name} — ${project.tag}`}
   description={project.line}
   path={`/trabajo/${project.slug}/`}
   lang={lang}
   ogType="article"
-  nav={nav}
+  sala={project.name}
 >
-  <article class="wrap case" aria-labelledby="h-case">
-    <header class="case-head">
-      <a class="mono case-back" href={`${home}${project.client ? '#clientes' : '#proyectos'}`}>{c.back}</a>
-      <p class="mono kicker">{project.tag}</p>
+  <article data-sala={sala(project.slug)} aria-labelledby="h-case">
+    <header class="sala">
+      <a class="b b-velo volver" href={`${pathFor(lang, '/')}#${project.client ? 'clientes' : project.slug}`}><Icono n="volver" />{c.back}</a>
       <h1 id="h-case">{project.name}</h1>
-      <p class="case-line">{project.line}</p>
-      {project.detail && <p class="case-detail">{project.detail}</p>}
-
-      <div class="od-cluster case-actions">
-        {
-          project.downloads?.map((d) => (
-            <a class="btn btn-solid" href={d.url} {...ext}>
-              {d.label}
-            </a>
-          ))
-        }
-        <a class:list={['btn', project.downloads?.length ? 'btn-line' : 'btn-solid']} href={project.url} {...(external ? ext : {})}>
-          {cta}
-        </a>
-        {
-          project.docs && (
-            <a class="btn btn-line" href={project.docs} {...ext}>
-              {c.docs}
-            </a>
-          )
-        }
+      <div class="dos">
+        <div>
+          <p class="lede">{project.line}</p>
+          {project.detail && <p class="detalle">{project.detail}</p>}
+          <div class="fila">
+            {project.downloads?.map((d) => <a class="b b-llena" href={d.url} {...ext}><Icono n="bajar" />{d.label}</a>)}
+            <a class:list={['b', project.downloads?.length ? 'b-linea' : 'b-llena']} href={project.url} {...(external ? ext : {})}>{cta}</a>
+            {project.docs && <a class="b b-linea" href={project.docs} {...ext}>{c.docs}</a>}
+          </div>
+          {project.install && <Copia texto={project.install} copiar={c.copy} />}
+        </div>
+        <dl>{facts.map((f) => <div><dt>{f.k}</dt><dd>{f.v}</dd></div>)}</dl>
       </div>
-
-      <dl class="case-facts">
-        {
-          facts.map((f) => (
-            <div>
-              <dt class="mono">{f.k}</dt>
-              <dd>{f.v}</dd>
-            </div>
-          ))
-        }
-      </dl>
     </header>
 
-    {
-      project.story?.length ? (
-        <section class="case-sec" aria-labelledby="h-historia">
-          <h2 id="h-historia">{c.story}</h2>
-          <ol class="case-story">
-            {project.story.map((s) => (
-              <li>
-                <p class="mono kicker">{s.label}</p>
-                <h3>{s.title}</h3>
-                <p>{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </section>
-      ) : null
-    }
-
-    {
-      project.highlights?.length || project.features?.length ? (
-        <section class="case-sec" aria-labelledby="h-que">
-          <h2 id="h-que">{c.what}</h2>
-          {project.features?.length ? (
-            <ul class="feats">
-              {project.features.map((f) => (
-                <li>
-                  <h3>{f.title}</h3>
-                  <p>{f.body}</p>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <ul class="case-bits">
-              {project.highlights?.map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ) : null
-    }
-
-    {
-      project.video && (
-        <section class="case-sec" aria-labelledby="h-video">
-          <h2 id="h-video">{c.video}</h2>
-          <div class="trailer">
-            <video class="h" src={project.video.src} poster={project.video.poster} width="1280" height="720" controls preload="none" playsinline aria-label={project.video.label} />
-            {project.video.vertical && (
-              <video class="v" src={project.video.vertical} poster={project.video.verticalPoster} width="720" height="1280" controls preload="none" playsinline aria-label={`${project.video.label}, ${c.vertical}`} />
-            )}
-          </div>
-        </section>
-      )
-    }
-
-    <section class="case-sec" aria-labelledby="h-capturas">
-      <h2 id="h-capturas">{c.shots}</h2>
-      <div class="case-gallery">
-        <figure>
-          <div class:list={['shot', isPortrait(project.shot) && 'portrait']}>
-            <Picture
-              src={project.shot}
-              formats={['avif', 'webp']}
-              widths={[720, 1080, 1440].filter((w) => w <= project.shot.width).concat(project.shot.width < 720 ? [project.shot.width] : [])}
-              sizes="(min-width: 1280px) 1180px, calc(100vw - 2rem)"
-              alt={fill(c.shotOf, { name: project.name })}
-              loading="eager"
-              decoding="async"
-            />
-          </div>
-          <figcaption class="mono">{shotNote}</figcaption>
-        </figure>
-
-        {
-          project.gallery?.map((item) => (
+    <section class="fotos" aria-label={c.shots}>
+      <ul class:list={['galeria', verticales && 'verticales']}>
+        {fotos.map((f) => (
+          <li class:list={[f.principal && !verticales && 'ancha']}>
             <figure>
-              <div class:list={['shot', isPortrait(item.src) && 'portrait']}>
+              <div class:list={['marco', larga(f.src) && 'larga']} tabindex={larga(f.src) ? 0 : undefined}>
                 <Picture
-                  src={item.src}
-                  formats={['avif', 'webp']}
-                  widths={[720, 1080].filter((w) => w <= item.src.width).concat(item.src.width < 720 ? [item.src.width] : [])}
-                  sizes="(min-width: 1280px) 580px, (min-width: 768px) 50vw, calc(100vw - 2rem)"
-                  alt={item.caption}
-                  loading="lazy"
-                  decoding="async"
+                  src={f.src}
+                  formats={['avif']} fallbackFormat="webp"
+                  widths={[480, 720, 1080, 1440].filter((w) => w < f.src.width).concat(f.src.width)}
+                  sizes={verticales ? '(min-width: 900px) 22vw, 45vw' : f.principal ? '92vw' : '(min-width: 900px) 45vw, 92vw'}
+                  alt={f.principal ? fill(c.shotOf, { name: project.name }) : f.caption}
+                  loading={f.principal ? 'eager' : 'lazy'}
                 />
               </div>
-              <figcaption class="mono">{item.caption}</figcaption>
+              <figcaption>{f.caption}</figcaption>
             </figure>
-          ))
-        }
-      </div>
+          </li>
+        ))}
+      </ul>
     </section>
 
-    <a class="case-next" href={pathFor(lang, `/trabajo/${next.slug}/`)}>
-      <span class="od-field">
-        <span class="mono">{c.next} · {next.tag}</span>
-        <strong>{next.name}</strong>
-      </span>
-      <span aria-hidden="true">→</span>
-    </a>
+    {project.features?.length || project.highlights?.length ? (
+      <section class="sala hace" aria-labelledby="h-que">
+        <h2 id="h-que">{c.what}</h2>
+        {project.features?.length
+          ? <dl class="rasgos">{project.features.map((f) => <div><dt>{f.title}</dt><dd>{f.body}</dd></div>)}</dl>
+          : <ul class="puntos">{project.highlights?.map((h) => <li>{h}</li>)}</ul>}
+      </section>
+    ) : null}
+
+    {project.story?.length ? (
+      <section class="sala" aria-labelledby="h-historia">
+        <h2 id="h-historia">{c.story}</h2>
+        <div class="historia">{project.story.map((s) => <div><h3>{s.title}</h3><p>{s.body}</p></div>)}</div>
+      </section>
+    ) : null}
+
+    {project.video && (
+      <section class="sala" aria-labelledby="h-video">
+        <h2 id="h-video">{c.video}</h2>
+        <div class="trailer">
+          <video class="h" src={project.video.src} poster={project.video.poster} width="1280" height="720" controls preload="none" playsinline aria-label={project.video.label} />
+          {project.video.vertical && <video class="v" src={project.video.vertical} poster={project.video.verticalPoster} width="720" height="1280" controls preload="none" playsinline aria-label={`${project.video.label}, ${c.vertical}`} />}
+        </div>
+      </section>
+    )}
   </article>
+  <a class="sigue" data-sala={sala(next.slug)} href={pathFor(lang, `/trabajo/${next.slug}/`)}>
+    <span>{c.next}</span>
+    <strong>{next.name}</strong>
+    <Icono n="flecha" />
+  </a>
 </Base>
+
+<style>
+  header.sala { padding-top: 7rem; padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+  .volver { min-height: 2.75rem; padding: .4rem 1.2rem .4rem .9rem; }
+  h1 { margin: 2.4rem 0 2.6rem; font-size: clamp(3.4rem, 11.5vw, 10.5rem); line-height: .88; overflow-wrap: anywhere; }
+  .dos { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 2.5rem clamp(2rem, 6vw, 7rem); }
+  .detalle { margin-top: 1rem; max-width: 40em; color: var(--suave); }
+  .fila { margin: 1.8rem 0 1rem; }
+  header dl { display: grid; align-content: start; gap: 1rem; }
+  header dl div { display: grid; grid-template-columns: 6rem 1fr; gap: 1rem; }
+  header dt { color: var(--suave); }
+  header dd { font-weight: 600; overflow-wrap: anywhere; }
+  .fotos { padding: 0 var(--margen); }
+  .galeria { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1.4rem; align-items: end; }
+  .galeria.verticales { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; }
+  .ancha { grid-column: 1 / -1; }
+  .larga { aspect-ratio: 16 / 10; overflow-y: auto; scrollbar-width: thin; }
+  figcaption { margin-top: .7rem; color: var(--suave); }
+  .sala > h2 { margin-bottom: 2.6rem; font-size: clamp(2.3rem, 5vw, 4.4rem); }
+  .rasgos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 2.2rem clamp(1.5rem, 4vw, 4rem); }
+  .rasgos dt { margin-bottom: .4rem; font: 760 1.4rem/1.15 var(--titular); letter-spacing: .016em; }
+  .puntos { display: grid; gap: 1.4rem; max-width: 46rem; }
+  .puntos li { font-size: clamp(1.15rem, 1.7vw, 1.5rem); line-height: 1.4; }
+  .historia { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2.4rem clamp(2rem, 6vw, 7rem); }
+  .historia h3 { margin-bottom: .8rem; font-size: clamp(1.6rem, 2.6vw, 2.3rem); }
+  .hace + .sala { padding-top: 0; }
+  .trailer { display: flex; gap: 1.4rem; align-items: center; }
+  .trailer video { border-radius: 16px; background: var(--negro); }
+  .trailer .h { flex: 1 1 0; min-width: 0; width: 100%; }
+  .trailer .v { flex: 0 0 auto; width: 17.8%; }
+  .sigue { display: flex; align-items: baseline; gap: 1.5rem; padding: clamp(3rem, 7vw, 6rem) var(--margen); text-decoration: none; }
+  .sigue strong { flex: 1; font: 860 clamp(2.4rem, 7vw, 6rem)/.95 var(--titular); }
+  .sigue :global(svg) { align-self: center; width: clamp(2.4rem, 5vw, 4rem); transition: transform var(--rapido); }
+  .sigue:hover :global(svg) { transform: translateX(.6rem); }
+  .sigue:focus-visible { outline-offset: -6px; }
+  @media (max-width: 899px) {
+    .dos { grid-template-columns: minmax(0, 1fr); }
+    .galeria { grid-template-columns: minmax(0, 1fr); }
+    .galeria.verticales { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .trailer .h:not(:last-child) { display: none; }
+    .trailer .v { width: 100%; max-width: 22rem; }
+    .sigue { flex-wrap: wrap; }
+    .sigue span { order: 3; flex-basis: 100%; }
+  }
+</style>

@@ -1,0 +1,72 @@
+---
+/* Dos productos chilenos que parten de un código: barras en Cuánto Sale, QR en Pedi. */
+import Icono from '../Icono.astro'
+import { barras, qrPedi } from '../../data/codigos'
+import type { Project } from '../../data/site'
+import { fill, type UI } from '../../i18n/ui'
+const { s, q, sale, pedi } = Astro.props as { s: UI['home']['sale']; q: UI['home']['pedi']; sale: Project; pedi: Project }
+const ext = { target: '_blank', rel: 'noopener' }
+---
+<div class="par">
+  <section class="mitad" id="cuanto-sale" data-sala="cuanto-sale" data-nombre="Cuánto Sale" aria-labelledby="h-sale">
+    <div class="codigo barras" id="barras" title={s.lector} data-piso>
+      <svg viewBox={`-8 -5 ${barras.ancho + 16} 78`} preserveAspectRatio="none" aria-hidden="true"><path d={barras.d} transform="scale(1 68)" /></svg>
+      <i class="laser" aria-hidden="true"></i>
+    </div>
+    <h2 id="h-sale" data-piso="letras">Cuánto Sale</h2>
+    <p class="lede">{s.lede}</p>
+    <h3>{fill(s.compara, { n: String(s.cadenas.length) })}</h3>
+    <ul id="cadenas">{s.cadenas.map((c) => <li>{c}</li>)}</ul>
+    <div class="fila">
+      <a class="b b-llena" href={sale.url} {...ext}>{s.abrir}</a>
+      {sale.downloads?.map((d) => <a class="b b-linea" href={d.url} {...ext}><Icono n="bajar" />{s.android}</a>)}
+    </div>
+  </section>
+  <section class="mitad" id="pedi" data-sala="pedi" data-nombre="Pedi" aria-labelledby="h-pedi">
+    <a class="codigo qr" href={pedi.url} {...ext} data-piso>
+      <svg viewBox={`-3 -3 ${qrPedi.lado + 6} ${qrPedi.lado + 6}`} role="img" aria-label={q.qr} shape-rendering="crispEdges"><path d={qrPedi.d} /></svg>
+    </a>
+    <h2 id="h-pedi" data-piso="letras">Pedi</h2>
+    <p class="lede">{q.lede}</p>
+    <p class="suave">{q.escanea}</p>
+    <div class="fila"><a class="b b-llena" href={pedi.url} {...ext}>{q.abrir}</a></div>
+  </section>
+</div>
+<style>
+  .par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mitad { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(4rem, 8vw, 7.500rem) var(--margen) clamp(3rem, 6vw, 5rem); }
+  .codigo { position: relative; height: clamp(13rem, 24vw, 22rem); margin-bottom: clamp(2.500rem, 5vw, 4.500rem); border-radius: 16px; background: #fff; color: #111; }
+  .codigo path { fill: #111; }
+  .barras { width: 100%; padding: 1.2rem .6rem; overflow: clip; touch-action: pan-y; }
+  .barras svg { width: 100%; height: 100%; }
+  .laser { position: absolute; top: 0; bottom: 0; left: 0; width: 3px; border-radius: 2px; background: #ff1f3d; box-shadow: 0 3px 16px 5px #ff1f3d80; transform: translateX(var(--x, -40px)); }
+  .qr { display: block; aspect-ratio: 1; transition: border-radius var(--rapido); }
+  .qr svg { width: 100%; height: 100%; }
+  .qr:hover { border-radius: 2.200rem; }
+  h2 { font-size: clamp(3rem, 6.800vw, 6.400rem); }
+  .lede { margin: 1.4rem 0; }
+  h3 { margin-top: .6rem; }
+  ul { display: flex; flex-wrap: wrap; gap: .15rem 1.1rem; margin: .7rem 0 0; font-weight: 550; color: var(--suave); }
+  li { transition: color .3s; }
+  li:global(.leida) { color: var(--acento); }
+  .fila { margin-top: auto; padding-top: 2rem; }
+  @media (max-width: 899px) { .par { grid-template-columns: minmax(0, 1fr); } .codigo { height: 14rem; } }
+</style>
+<script>
+  /* El lector: sigue el dedo o el mouse, y pasa solo una vez al llegar a la sala */
+  import { calma, cota } from '../../scripts/resorte'
+  const zona = document.getElementById('barras')!, cadenas = [...document.querySelectorAll('#cadenas li')]
+  const guarda = () => zona.style.setProperty('--x', '-40px')
+  const lee = (k: number) => { zona.style.setProperty('--x', `${k * zona.clientWidth}px`); cadenas.forEach((c, i) => c.classList.toggle('leida', i < k * (cadenas.length + 0.5))) }
+  zona.addEventListener('pointermove', (e) => { const r = zona.getBoundingClientRect(); lee(cota((e.clientX - r.left) / r.width, 0, 1)) })
+  zona.addEventListener('pointerleave', guarda)
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return
+    io.disconnect()
+    if (calma()) { lee(1); return guarda() }
+    const t0 = performance.now()
+    const paso = (t: number) => { const k = cota((t - t0) / 1700, 0, 1); lee(k * k * (3 - 2 * k)); if (k === 1) guarda(); else if (!zona.matches(':hover')) requestAnimationFrame(paso) }
+    requestAnimationFrame(paso)
+  }, { threshold: 0.6 })
+  io.observe(zona)
+</script>

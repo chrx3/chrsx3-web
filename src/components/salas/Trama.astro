@@ -1,0 +1,50 @@
+---
+/* Sala de Halftone Studio: una figura 3D dibujada en vivo solo con puntos de una tinta. */
+import type { Project } from '../../data/site'
+import { pathFor, type Lang, type UI } from '../../i18n/ui'
+const { t, p, lang } = Astro.props as { t: UI['home']['trama']; p: Project; lang: Lang }
+---
+<section class="sala" id="halftone-studio" data-sala="halftone-studio" data-nombre={p.name} aria-labelledby="h-trama">
+  <canvas id="trama" role="img" aria-label={t.alt}></canvas>
+  <h2 id="h-trama" data-piso="letras">{p.name}</h2>
+  <div class="dice">
+    <p class="lede">{t.lede}</p>
+    <div class="fila">
+      <a class="b b-llena" href={p.url} target="_blank" rel="noopener">{t.abrir}</a>
+      <a class="b b-linea" href={pathFor(lang, `/trabajo/${p.slug}/`)}>{t.ficha}</a>
+    </div>
+  </div>
+  <div class="mandos">
+    <div class="fila" role="group" aria-label={t.figura}>
+      {Object.entries(t.figuras).map(([k, v], i) => <button type="button" class="b b-velo" data-figura={k} aria-pressed={i === 0 ? 'true' : 'false'}>{v}</button>)}
+    </div>
+    <label>{t.punto}<input type="range" id="trama-punto" min="7" max="22" value="12" /></label>
+  </div>
+</section>
+<style>
+  .sala { display: grid; grid-template: auto 1fr auto / minmax(0, 1fr) auto; min-height: min(100svh, 72rem); padding-block: clamp(4rem, 8vw, 7rem) 3rem; overflow: clip; }
+  canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; max-width: none; touch-action: pan-y; cursor: grab; }
+  canvas:active { cursor: grabbing; }
+  h2 { grid-column: 1 / -1; justify-self: start; max-width: 5em; font-size: clamp(3.400rem, 9.500vw, 9rem); pointer-events: none; }
+  .dice { grid-row: 3; align-self: end; max-width: 31rem; }
+  .dice .lede { margin-bottom: 1.6rem; font-size: clamp(1.1rem, 1.4vw, 1.3rem); }
+  .mandos { grid-row: 3; align-self: end; display: grid; gap: 1rem; justify-items: end; }
+  .mandos .fila { gap: .4rem; }
+  .mandos .b { background: color-mix(in oklab, var(--tinta) 14%, var(--fondo)); }
+  .mandos .b[aria-pressed='true'] { background: var(--tinta); }
+  label { display: flex; align-items: center; gap: 1rem; font-weight: 600; white-space: nowrap; }
+  input { -webkit-appearance: none; appearance: none; width: 12rem; min-width: 0; height: 2.75rem; background: none; cursor: pointer; }
+  input::-webkit-slider-runnable-track { height: 1rem; border-radius: .5rem; background: color-mix(in oklab, var(--tinta) 24%, var(--fondo)); }
+  input::-moz-range-track { height: 1rem; border-radius: .5rem; background: color-mix(in oklab, var(--tinta) 24%, var(--fondo)); }
+  input::-webkit-slider-thumb { -webkit-appearance: none; width: .5rem; height: 2.4rem; margin-top: -.7rem; border-radius: .25rem; background: var(--tinta); }
+  input::-moz-range-thumb { width: .5rem; height: 2.4rem; border: 0; border-radius: .25rem; background: var(--tinta); }
+  @media (max-width: 899px) {
+    .sala { grid-template: auto minmax(20rem, 1fr) auto auto / minmax(0, 1fr); }
+    .mandos { justify-items: start; margin-bottom: 1.8rem; }
+    .mandos .b { padding-inline: 1.05rem; }
+    .dice { grid-row: 4; }
+  }
+</style>
+<script>
+  import '../../scripts/trama'
+</script>

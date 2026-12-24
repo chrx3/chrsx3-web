@@ -1,0 +1,185 @@
+---
+/* Sala de Atic: un mouse que cruza de un equipo a otro, y la pill con sus herramientas. */
+import { Picture } from 'astro:assets'
+import Icono from '../Icono.astro'
+import { aticVersion, type Project, type Tool } from '../../data/site'
+import { fill, pathFor, type Lang, type UI } from '../../i18n/ui'
+const { t, p, tools, lang } = Astro.props as { t: UI['home']['atic']; p: Project; tools: Tool[]; lang: Lang }
+const ext = { target: '_blank', rel: 'noopener' }
+/* Un glifo por herramienta, como en la tira de la pill */
+const glifos: Record<string, string> = {
+  agentes: '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/>',
+  reuniones: '<circle cx="9" cy="9" r="3.200"/><path d="M3.500 19c0-3 2.300-5 5.500-5s5.500 2 5.500 5M16 6.500a3 3 0 0 1 0 5.500M17.500 14.300c1.900.7 3 2.300 3 4.700"/>',
+  dictado: '<rect x="9" y="3.500" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v2.500"/>',
+  capturas: '<path d="M4 8.500V6a2 2 0 0 1 2-2h2.500M15.500 4H18a2 2 0 0 1 2 2v2.500M20 15.500V18a2 2 0 0 1-2 2h-2.500M8.500 20H6a2 2 0 0 1-2-2v-2.500"/><circle cx="12" cy="12" r="3"/>',
+  pizarra: '<path d="M4.500 19.500 6 14.500 16.500 4l3.500 3.500L9.500 18l-5 1.500ZM14 6.500l3.500 3.500"/>',
+  textos: '<rect x="5" y="4.500" width="14" height="16" rx="2.500"/><path d="M9 4.500V3h6v1.500M9 10h6M9 14h4"/>',
+  celular: '<rect x="7" y="3" width="10" height="18" rx="2.500"/><path d="M11 17.800h2"/>',
+  sistema: '<path d="M4 7.500h9M17.500 7.500H20M4 16.500h2.500M11 16.500h9"/><circle cx="15" cy="7.500" r="2.300"/><circle cx="8.800" cy="16.500" r="2.300"/>',
+  apps: '<rect x="4" y="4" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="2"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="2"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="2"/>',
+}
+---
+<section class="sala" id="atic" data-sala="atic" data-nombre="Atic" aria-labelledby="h-atic">
+  <header>
+    <h2 id="h-atic"><span data-piso="letras">Atic</span></h2>
+    <p class="lede">{t.lede}</p>
+  </header>
+
+  <div class="equipos" id="equipos" data-aqui={t.aqui} data-copiado={t.copiado}>
+    <div class="mac activa" data-equipo="mac" data-piso>
+      <div class="pantalla">
+        <div class="muesca"><span data-estado>{t.mac}</span></div>
+        <div class="ventana">
+          <p>{t.nota}</p>
+          <ul>
+            {t.cosas.map((x, i) => (
+              <li><button type="button" data-cosa={x} aria-label={fill(t.copia, { x })}>{i === 2 && <i style={`background:${x}`} />}{x}</button></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div class="base"></div>
+    </div>
+    <div class="pc" data-equipo="pc" data-piso>
+      <div class="pantalla">
+        <div class="muesca"><span data-estado>{t.pc}</span></div>
+        <div class="ventana">
+          <p>{t.chat}</p>
+          <div class="globos" aria-live="polite"></div>
+          <button type="button" class="campo" data-pega><span>{t.vacio}</span></button>
+        </div>
+      </div>
+      <div class="pie-pc"></div>
+    </div>
+    <div class="cursor" aria-hidden="true">
+      <svg viewBox="0 0 24 30" width="26" height="32"><path d="M3 2v21l5.600-4.700 3.500 8.200 4-1.700-3.500-8 7.400-.6Z" /></svg>
+      <b></b>
+    </div>
+  </div>
+  <div class="equipos-dice">
+    <h3>{t.equipos}</h3>
+    <p>{t.equiposTexto} <span class="suave">{t.equiposPista}</span></p>
+  </div>
+
+  <div class="pastilla" id="pastilla" data-piso>
+    <h3 id="h-pill">{t.herramientas}</h3>
+    <div class="tira" role="tablist" aria-labelledby="h-pill">
+      {tools.map((x, i) => (
+        <button type="button" role="tab" id={`t-${x.id}`} aria-controls={`p-${x.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+          <svg class="i" viewBox="0 0 24 24" aria-hidden="true" set:html={glifos[x.id]} />
+          <span>{x.name}</span>
+        </button>
+      ))}
+    </div>
+    <div class="paneles">
+      {tools.map((x, i) => (
+        <div role="tabpanel" id={`p-${x.id}`} aria-labelledby={`t-${x.id}`} class:list={['panel', i === 0 && 'elegido']} tabindex="0">
+          <div class="panel-dice">
+            <p>{x.body}</p>
+            {x.atajo && <p class="atajo"><kbd>{x.atajo[0]}</kbd> {t.enMac} <kbd>{x.atajo[1]}</kbd> {t.enWin}</p>}
+          </div>
+          <div class="panel-ve">
+            {x.shot && <Picture src={x.shot} formats={['avif']} fallbackFormat="webp" widths={[560, x.shot.width].filter((w, k, a) => w <= x.shot!.width && a.indexOf(w) === k)} sizes={`(min-width: 900px) min(56vw, ${x.shot.width}px), calc(100vw - 5rem)`} alt={x.alt ?? ''} loading="lazy" />}
+            {x.video && <video src={x.video.src} poster={x.video.poster} muted loop playsinline controls preload="none" aria-label={x.alt} />}
+            {!x.shot && !x.video && (
+              <div class="dictado" aria-hidden="true">
+                <div class="onda">{Array.from({ length: 28 }, (_, k) => <i style={`--k:${(Math.abs(Math.sin(k * 1.7) * Math.cos(k * 0.6)) * 0.8 + 0.2).toFixed(2)};--d:${((k * 137) % 90) / 100}s`} />)}</div>
+                <p><span>{t.dictado[0]}</span> <span>{t.dictado[1]}</span><b></b></p>
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="llevar">
+    <h3>{t.probar}</h3>
+    <div class="fila">
+      {p.downloads?.map((d) => <a class="b b-llena" href={d.url} {...ext}><Icono n="bajar" />{d.label}</a>)}
+      <a class="b b-linea" href={p.url} {...ext}>{t.codigo}</a>
+      <a class="b b-linea" href={pathFor(lang, `/trabajo/${p.slug}/`)}>{t.ficha}</a>
+    </div>
+    <p class="suave">{fill(t.version, { v: aticVersion })}</p>
+  </div>
+</section>
+<style>
+  header { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.5rem 3rem; align-items: end; }
+  h2 { font-size: clamp(5rem, 17vw, 15rem); line-height: .8; }
+  .equipos { position: relative; display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(1rem, 4vw, 4.5rem); align-items: end; margin-top: clamp(3rem, 7vw, 6.5rem); }
+  .pantalla { position: relative; aspect-ratio: 16 / 10; padding: 12% 7% 7%; border-radius: 20px 20px 0 0; border: 12px solid var(--negro); overflow: clip; background: linear-gradient(160deg, #2c9b6c, #0a4a4a 55%, #0b2550); }
+  .pc .pantalla { border-radius: 14px; aspect-ratio: 16 / 9.4; background: linear-gradient(200deg, #7fb7ff, #3457d5 50%, #1a1f74); }
+  .base { height: 16px; margin: 0 -5%; border-radius: 3px 3px 16px 16px; background: color-mix(in oklab, var(--tinta) 78%, var(--fondo)); }
+  .pie-pc { width: 26%; height: 44px; margin: 0 auto; background: var(--negro); clip-path: polygon(22% 0, 78% 0, 82% 78%, 100% 78%, 100% 100%, 0 100%, 0 78%, 18% 78%); }
+  .muesca { position: absolute; top: -1px; left: 50%; min-width: 34%; height: 2.1rem; padding: 0 1rem; display: grid; place-items: center; transform: translateX(-50%); border-radius: 0 0 1.05rem 1.05rem; background: var(--negro); color: var(--hueso); font-size: clamp(.72rem, 1vw, .92rem); font-weight: 600; white-space: nowrap; transition: min-width var(--normal); }
+  .pc .muesca { top: 8px; border-radius: 1.05rem; }
+  .activa .muesca { min-width: 58%; }
+  .ventana { display: flex; flex-direction: column; height: 100%; padding: clamp(.8rem, 1.6vw, 1.5rem); border-radius: 14px; background: #fbfcff; color: #12163f; box-shadow: 0 18px 40px #03122a45; }
+  .ventana > p { font-weight: 700; font-size: clamp(.85rem, 1.1vw, 1.05rem); margin-bottom: .5rem; }
+  .ventana li { margin-left: -.6rem; }
+  .ventana li button { display: inline-flex; align-items: center; gap: .5em; min-height: 2.4rem; padding: .3rem .6rem; border-radius: .6rem; text-align: left; font-size: clamp(.9rem, 1.35vw, 1.25rem); font-weight: 520; transition: background-color .15s; }
+  .ventana li i { width: 1.1em; height: 1.1em; border-radius: 35%; }
+  .ventana li button:hover, .ventana li button.sobre { background: #e6ebfb; }
+  .ventana li button.copiada { background: #bcd0ff; }
+  .globos { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-end; gap: .4rem; min-height: 0; overflow: clip; padding-bottom: .6rem; }
+  .globos :global(p) { display: flex; align-items: center; gap: .5em; max-width: 90%; padding: .5rem .9rem; border-radius: 1.1rem 1.1rem .3rem; background: #2f55e6; color: #fff; font-size: clamp(.85rem, 1.2vw, 1.1rem); font-weight: 520; overflow-wrap: anywhere; animation: cae var(--rapido); }
+  .globos :global(i) { width: 1.1em; height: 1.1em; border-radius: 35%; box-shadow: 0 0 0 2px #fff; }
+  @keyframes cae { from { transform: scale(.6) translateY(12px); opacity: 0; } }
+  .campo { min-height: 2.75rem; padding: .4rem 1.1rem; border-radius: 1.4rem; background: #e6ebf7; color: #4b5280; text-align: left; font-size: clamp(.85rem, 1.1vw, 1.05rem); }
+  .campo:hover, .campo.sobre { background: #d5def6; }
+  .cursor { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .3s; }
+  .viva .cursor { opacity: 1; }
+  .cursor path { fill: #0a0a0b; stroke: #fff; stroke-width: 2; stroke-linejoin: round; transition: fill .15s, stroke .15s; }
+  .en-pc .cursor path { fill: #fff; stroke: #0a0a0b; }
+  .cursor b { position: absolute; left: 1.7rem; top: 1.5rem; padding: .3rem .7rem; border-radius: .8rem; background: var(--negro); color: var(--hueso); font-size: .85rem; font-weight: 600; white-space: nowrap; }
+  .cursor b:empty { display: none; }
+  @media (hover: hover) and (pointer: fine) { .viva.mia, .viva.mia :global(*) { cursor: none; } }
+  .equipos-dice { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: .8rem 3rem; margin-top: 2.5rem; }
+  .equipos-dice p { max-width: 38em; }
+
+  .pastilla { margin-top: var(--aire); padding: clamp(1.4rem, 3vw, 2.6rem); border-radius: 2.4rem; background: var(--negro); color: var(--hueso); }
+  .tira { display: flex; gap: .3rem; margin: 1.4rem -.4rem 0; overflow-x: auto; scrollbar-width: none; }
+  .tira button { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3.1rem; padding: 0 1rem; border-radius: 1.55rem; font-weight: 600; transition: border-radius var(--rapido), background-color .2s, color .2s; }
+  .tira svg { width: 1.35rem; flex: none; }
+  .tira button:hover { background: #ffffff1c; }
+  .tira button[aria-selected='true'] { background: #6fe0a4; color: #04261a; border-radius: .9rem; }
+  .tira :focus-visible { outline-color: #6fe0a4; outline-offset: -3px; }
+  .paneles { display: grid; margin-top: 1.6rem; }
+  .panel { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); align-items: center; min-height: clamp(20rem, 38vw, 33rem); }
+  :global(.js) .panel:not(.elegido) { visibility: hidden; }
+  .panel-dice { align-self: end; }
+  .panel-dice > p:first-child { font-size: clamp(1.1rem, 1.5vw, 1.4rem); line-height: 1.42; }
+  .atajo { margin-top: 1.4rem; color: #c9c5bb; }
+  .atajo kbd { display: inline-block; padding: .2rem .6rem; border-radius: .55rem; background: #ffffff1f; color: var(--hueso); font: 600 .98rem/1.3 var(--texto); }
+  .panel-ve { justify-self: center; width: 100%; }
+  .panel-ve img, .panel-ve video { width: auto; max-height: 32rem; margin: 0 auto; border-radius: 14px; }
+  .panel-ve video { width: 100%; }
+  .elegido .panel-ve { animation: asoma var(--normal); }
+  @keyframes asoma { from { transform: scale(.94) translateY(14px); opacity: 0; } }
+  .dictado { padding: clamp(1.5rem, 5vw, 4rem); border-radius: 14px; background: #ffffff10; }
+  .onda { display: flex; align-items: center; gap: 5px; height: 5.5rem; }
+  .onda i { flex: 1; max-width: 8px; height: calc(var(--k) * 100%); border-radius: 4px; background: #6fe0a4; animation: habla .9s ease-in-out var(--d) infinite alternate; }
+  .panel:not(.elegido) .onda i { animation-play-state: paused; }
+  @keyframes habla { from { transform: scaleY(.18); } }
+  .dictado p { margin-top: 1.6rem; font: 760 clamp(1.4rem, 2.6vw, 2.3rem)/1.15 var(--titular); }
+  .dictado b { display: inline-block; width: 3px; height: 1em; margin-left: .15em; vertical-align: -.12em; background: #6fe0a4; animation: late 1s steps(2) infinite; }
+  @keyframes late { 50% { opacity: 0; } }
+
+  .llevar { margin-top: clamp(3rem, 6vw, 5rem); }
+  .llevar h3 { font-size: clamp(1.7rem, 3.2vw, 2.8rem); max-width: 18em; }
+  .llevar .fila { margin: 1.6rem 0 1.1rem; }
+  @media (max-width: 899px) {
+    header, .equipos-dice { grid-template-columns: 1fr; }
+    .equipos { grid-template-columns: 1fr; gap: 2rem; }
+    .pantalla, .pc .pantalla { aspect-ratio: auto; min-height: 17rem; padding: 3.4rem 1rem 1rem; border-width: 9px; }
+    .mac { margin: 0 4%; }
+    .ventana li button, .campo { min-height: 2.75rem; font-size: 1rem; }
+    .pastilla { margin-inline: calc(var(--margen) * -.55); padding: 1.4rem 1.1rem 1.6rem; border-radius: 2rem; }
+    .panel { grid-template-columns: 1fr; align-content: start; align-items: start; min-height: 0; }
+    .panel-dice { align-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .onda i, .dictado b { animation: none; } }
+</style>
+<script>
+  import '../../scripts/atic'
+</script>

@@ -1,0 +1,21 @@
+---
+/* Los iconos del sitio: un solo trazo de 2 en una retícula de 24. */
+const trazos: Record<string, string> = {
+  luna: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+  sol: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  buscar: '<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>',
+  izquierda: '<path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H9M8.5 4.5 4 9l4.5 4.5"/>',
+  derecha: '<path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H15M15.5 4.5 20 9l-4.5 4.5"/>',
+  flecha: '<path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5"/>',
+  volver: '<path d="M19.5 12h-15M11 5.5 4.5 12l6.5 6.5"/>',
+  fuera: '<path d="M7 17 17.5 6.5M8.5 6.5h9v9"/>',
+  bajar: '<path d="M12 4v11M6.5 10 12 15.5 17.5 10M5 20h14"/>',
+  huella: '<ellipse cx="7" cy="9.5" rx="1.6" ry="2.2"/><ellipse cx="12" cy="7" rx="1.6" ry="2.2"/><ellipse cx="17" cy="9.5" rx="1.6" ry="2.2"/><path d="M12 12.5c-2.8 0-5 2.2-5 4.2 0 1.6 1.2 2.3 2.4 2.3 1 0 1.6-.5 2.6-.5s1.6.5 2.6.5c1.2 0 2.400-.7 2.400-2.300 0-2-2.200-4.200-5-4.200Z"/>',
+  estacion: '<path d="M12 21v-9M12 12c0-4 3-7 7.500-7 0 4.500-3 7.500-7.500 7.500M12 15.500c0-3-2.200-5.500-6-5.500 0 3.700 2.500 5.800 6 5.800"/>',
+  correo: '<rect x="3.500" y="5.500" width="17" height="13" rx="2.500"/><path d="m4.500 7.500 7.500 6 7.500-6"/>',
+  pausa: '<path d="M8.500 5.500v13M15.500 5.500v13"/>',
+  play: '<path d="M8 5.500v13l10.500-6.500Z"/>',
+}
+const { n } = Astro.props as { n: string }
+---
+<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false" set:html={trazos[n]} />

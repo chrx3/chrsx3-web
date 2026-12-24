@@ -1,0 +1,72 @@
+---
+/* Sala de gpui-m3: una forma que se transforma con los resortes de la librería, y el color desde una semilla. */
+import Copia from '../Copia.astro'
+import type { Project } from '../../data/site'
+import { fill, type UI } from '../../i18n/ui'
+const { t, p } = Astro.props as { t: UI['home']['m3']; p: Project }
+const ext = { target: '_blank', rel: 'noopener' }
+const semillas = [350, 70, 130, 200, 290]
+---
+<section class="sala" id="gpui-m3" data-sala="gpui-m3" data-nombre="gpui-m3" aria-labelledby="h-m3">
+  <div class="dice">
+    <h2 id="h-m3" data-piso="letras">gpui-m3</h2>
+    <p class="lede">{t.lede}</p>
+    <Copia texto={p.install!} copiar={t.copiar} />
+    <div class="fila">
+      <a class="b b-llena" href={p.url} {...ext}>{t.codigo}</a>
+      <a class="b b-linea" href={p.docs} {...ext}>{t.docs}</a>
+    </div>
+  </div>
+  <div class="taller" id="taller" data-curva={t.curva}>
+    <button type="button" class="forma" id="forma" aria-label={t.forma}>
+      <svg viewBox="-1.400 -1.400 2.800 2.800" aria-hidden="true"><path id="forma-camino" d="M1 0A1 1 0 1 1 -1 0A1 1 0 1 1 1 0Z" /></svg>
+    </button>
+    <div class="mandos">
+      <fieldset>
+        <legend>{t.resortes}</legend>
+        <div class="fila">
+          <button type="button" class="b b-velo" data-resorte="rapido" aria-pressed="false">{t.rapido}</button>
+          <button type="button" class="b b-velo" data-resorte="normal" aria-pressed="true">{t.normal}</button>
+          <button type="button" class="b b-velo" data-resorte="lento" aria-pressed="false">{t.lento}</button>
+        </div>
+        <svg class="curva" viewBox="0 0 320 92" aria-hidden="true"><path class="meta" d="M0 22H320" /><path id="curva" /></svg>
+        <p class="suave" id="curva-dice">{fill(t.curva, { k: '380', z: '0,8' })}</p>
+      </fieldset>
+      <fieldset>
+        <legend>{t.color}</legend>
+        <div class="semillas" role="radiogroup" aria-label={t.color}>
+          {semillas.map((h, i) => <button type="button" role="radio" aria-checked={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} aria-label={t.colores[i]} title={t.colores[i]} data-semilla={h} style={`--h:${h}`} />)}
+        </div>
+      </fieldset>
+    </div>
+  </div>
+</section>
+<style>
+  @property --semilla { syntax: '<number>'; inherits: true; initial-value: 350; }
+  .sala { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem clamp(2rem, 5vw, 5rem); align-items: center; transition: --semilla .7s cubic-bezier(.2, 0, 0, 1); overflow: clip; }
+  h2 { font-size: clamp(3.2rem, 7.600vw, 7.200rem); letter-spacing: .03em; }
+  #gpui-m3 :global(.copia) { margin: 2rem 0 1rem; }
+  .lede { margin-top: 1.8rem; }
+  .taller { display: grid; grid-template-columns: minmax(0, 1fr) 17rem; gap: 2rem; align-items: center; }
+  .forma { justify-self: center; width: min(100%, 34rem); border-radius: 40%; -webkit-tap-highlight-color: transparent; }
+  .forma svg { width: 100%; overflow: visible; }
+  .forma path { fill: var(--forma); }
+  .forma:focus-visible { outline-offset: -8px; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  fieldset + fieldset { margin-top: 1.8rem; }
+  legend { font: 760 1.2rem/1.2 var(--titular); letter-spacing: .018em; margin-bottom: .8rem; padding: 0; }
+  .fila { gap: .4rem; }
+  .taller .b { padding-inline: 1rem; flex: 1; }
+  .curva { width: 100%; margin-top: 1.1rem; overflow: visible; }
+  .curva path { fill: none; stroke: var(--tinta); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
+  .curva .meta { stroke-width: 1.500; stroke-dasharray: 2 7; }
+  .semillas { display: flex; gap: .55rem; }
+  .semillas button { width: 2.900rem; height: 2.900rem; border-radius: 1.45rem; background: oklch(.7 .18 var(--h)); transition: border-radius var(--rapido), transform var(--rapido); }
+  .semillas button:hover { transform: scale(1.08); }
+  .semillas button[aria-checked='true'] { border-radius: .8rem; box-shadow: 0 0 0 3px var(--fondo), 0 0 0 6px var(--tinta); }
+  @media (max-width: 1099px) { .sala { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 699px) { .taller { grid-template-columns: minmax(0, 1fr); } .forma { width: min(100%, 22rem); } }
+</style>
+<script>
+  import '../../scripts/formas'
+</script>

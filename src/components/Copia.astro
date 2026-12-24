@@ -1,0 +1,9 @@
+---
+/* Un texto que se copia al tocarlo (lo maneja src/scripts/pagina.ts). Cada palabra va entera:
+   un comando no se corta en los guiones. */
+const { texto, copiar } = Astro.props as { texto: string; copiar: string }
+---
+<button type="button" class="copia" data-copia={texto}><span>{texto.split(' ').map((x, i) => <Fragment>{i > 0 && ' '}<i>{x}</i></Fragment>)}</span><b>{copiar}</b></button>
+<style>
+  i { font-style: normal; white-space: nowrap; }
+</style>
