@@ -1,11 +1,29 @@
 ---
-/* Sala de Atic para Android: un celular con la isla de verdad en DOM y tres cosas que pasan en ella. */
+/* Sala de Atic para Android: un celular dibujado a escala de las capturas de la app
+   (1 u = 1 dp de un teléfono de 360 dp) y seis cosas que pasan en su isla. */
 import { Picture } from 'astro:assets'
 import Icono from '../Icono.astro'
 import type { Project } from '../../data/site'
 import { pathFor, type Lang, type UI } from '../../i18n/ui'
 const { t, p, lang } = Astro.props as { t: UI['home']['android']; p: Project; lang: Lang }
 const fotos = [{ src: p.shot, caption: p.shotNote ?? p.name }, ...(p.gallery ?? [])]
+const demos = ['permiso', 'musica', 'boleta', 'atajos', 'audifonos', 'hablar'] as const
+
+/* Las formas de Material 3 Expressive de los atajos: radio según el ángulo */
+const TAU = Math.PI * 2
+const ruta = (f: (a: number) => number) => 'M' + Array.from({ length: 96 }, (_, i) => { const a = (i / 96) * TAU, r = f(a); return `${(r * Math.cos(a)).toFixed(3)} ${(r * Math.sin(a)).toFixed(3)}` }).join('L') + 'Z'
+const ondas = (n: number, k: number, giro = 0) => ruta((a) => (1 + k * Math.cos(n * a + giro)) / (1 + k))
+const trio = 'M-.34-.74Q0-1.22 .34-.74Q.82-.06 1 .4Q1.16.86 .6.9Q0 .97-.6.9Q-1.16.86-1 .4Q-.82-.06-.34-.74Z'
+const arco = 'M-.8 1V-.1A.8.8 0 0 1 .8-.1V1Q.8 1 .7 1H-.7Q-.8 1-.8 1Z'
+const estrella = ondas(8, 0.13), galleta = ondas(10, 0.08), sol = ondas(9, 0.09)
+const formas = [
+  ['microfono', '#8a78b4', trio], ['temporizador', '#b0a678', galleta], ['alarma', '#91b264', ondas(8, 0.1)], ['grabar', '#6186ac', arco], ['ondas', '#b3835a', ondas(6, 0.06, 0.5)],
+  ['captura', '#b0728b', ondas(4, 0.1, Math.PI)], ['galleta', '#b0728b', ondas(12, 0.07)], ['jugar', '#549f97', ondas(4, 0.3)],
+] as const
+const teclas = [['linterna', '#6fe3d6', estrella], ['ojo', '#8f7bc0', estrella], ['sol', '#c98f63', galleta], ['parlante', '#6f94bd', 'M1 0A1 1 0 1 1-1 0A1 1 0 1 1 1 0Z']] as const
+const barras = Array.from({ length: 58 }, (_, i) => [i * 1.9, 0.5 + ((i * 7919) % 5) * 0.27])
+const apps = [['telefono', '#127d4f'], ['mensaje', '#3f51c1'], ['buscar', '#e3e4e6'], ['camara', '#2b2f31']] as const
+const tapas = [['rayo', ''], ['nota', 'musica'], ['campana', ''], ['tablilla', ''], ['cuadros', 'atajos']] as const
 ---
 <section class="sala" id="atic-android" data-sala="atic-android" data-nombre={p.name} aria-labelledby="h-android">
   <div class="dos">
@@ -15,9 +33,7 @@ const fotos = [{ src: p.shot, caption: p.shotNote ?? p.name }, ...(p.gallery ?? 
       <div class="prueba">
         <h3 id="h-demos">{t.demos}</h3>
         <div class="fila" role="group" aria-labelledby="h-demos" id="demos">
-          <button type="button" class="b b-velo" data-demo="permiso" aria-pressed="true">{t.permiso}</button>
-          <button type="button" class="b b-velo" data-demo="musica" aria-pressed="false">{t.musica}</button>
-          <button type="button" class="b b-velo" data-demo="boleta" aria-pressed="false">{t.boleta}</button>
+          {demos.map((d) => <button type="button" class="b b-velo" data-demo={d} aria-pressed={String(d === 'permiso')}>{t[d]}</button>)}
         </div>
         <p class="suave">{t.nota}</p>
       </div>
@@ -30,28 +46,107 @@ const fotos = [{ src: p.shot, caption: p.shotNote ?? p.name }, ...(p.gallery ?? 
 
     <div class="celu" data-piso>
       <div class="cara">
-        <div class="hora" aria-hidden="true"><span>9:41</span><span>84 %</span></div>
-        <div class="isla" id="isla-android" data-estado="permiso" data-hecho={t.hecho} data-negado={t.negado} data-pausa={t.pausa} data-play={t.play}>
-          <i class="lente" aria-hidden="true"></i>
-          <div class="cosa permiso">
-            <p class="quien"><span>{t.agente}</span><b>{t.permisoTag}</b></p>
-            <p class="pide" role="status">{t.quiere}</p>
-            <code>sala --color <span data-color>#ffc2dd</span></code>
-            <div class="par"><button type="button" class="b" data-permiso="no">{t.denegar}</button><button type="button" class="b" data-permiso="si">{t.permitir}</button></div>
-          </div>
-          <div class="cosa musica">
-            <p class="letra-c">{t.letra.map((l) => <span>{l}</span>)}</p>
-            <div class="pista"><div><strong>{t.cancion}</strong><small>{t.artista}</small></div>
-              <button type="button" class="b" data-toca aria-label={t.pausa}><Icono n="pausa" /><Icono n="play" /></button></div>
-            <svg class="onda" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d={`M0 8 ${Array.from({ length: 24 }, (_, i) => `q6.250 ${i % 2 ? 10 : -10} 12.500 0`).join(' ')}`} /></svg>
+        <div class="casa" aria-hidden="true">
+          <p class="fecha">{t.fecha}</p>
+          <p class="clima"><Icono n="sol" />{t.clima}</p>
+          <div class="muelle">{apps.map(([n, c]) => <i style={`background:${c}`}><Icono n={n} /></i>)}</div>
+          <i class="gesto"></i>
+        </div>
+        <p class="titular" aria-live="polite" data-titular>{t.titulares.permiso}</p>
+        <div class="aro" aria-hidden="true"><i></i><i></i></div>
+
+        <div class="isla" id="isla-android" data-estado="permiso" data-hecho={t.hecho} data-negado={t.negado} data-solo={t.solo} data-pausa={t.pausa} data-play={t.play} data-dictado={t.dictado} data-titulares={JSON.stringify(t.titulares)}>
+          <div class="cuerpo">
+            <div class="cosa permiso">
+              <p class="quien"><svg viewBox="0 0 14 9" aria-hidden="true" shape-rendering="crispEdges"><path fill="#cf6f56" d="M2 0h10v3h2v2h-2v2h-1v2h-1V7H9v2H8V7H6v2H5V7H4v2H3V7H2V5H0V3h2Z" /><path d="M4 2h1v2H4ZM9 2h1v2H9Z" /></svg><span>{t.agente}</span><b>{t.permisoTag}</b></p>
+              <p class="pide" role="status">{t.quiere}</p>
+              <code>sala --color <span data-color>#ffc2dd</span></code>
+              <div class="par"><button type="button" data-permiso="no">{t.denegar}</button><button type="button" data-permiso="siempre">{t.siempre}</button><button type="button" data-permiso="si">{t.permitir}</button></div>
+            </div>
+
+            <div class="cosa abierta">
+              <div class="tapas">
+                {tapas.map(([n, d]) => d
+                  ? <button type="button" class={`tapa t-${d}`} data-ir={d} aria-label={d === 'musica' ? t.tabMusica : t.tabAtajos}><Icono n={n} /><span aria-hidden="true">{d === 'musica' ? t.tabMusica : t.tabAtajos}</span></button>
+                  : <i class="tapa" aria-hidden="true"><Icono n={n} /></i>)}
+                <i class="tapa-atic" aria-hidden="true"><svg viewBox="-1.02 -1.02 2.04 2.04"><path d={sol} /></svg><Icono n="atic" /></i>
+              </div>
+
+              <div class="musica">
+                <svg class="caratula" viewBox="0 0 305 233" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="cr" x2="0" y2="1"><stop stop-color="#98101a" /><stop offset=".22" stop-color="#c0343c" /><stop offset=".5" stop-color="#8d4759" /><stop offset=".501" stop-color="#241a1e" /><stop offset=".62" stop-color="#241a1e" /><stop offset=".621" stop-color="#6b5162" /><stop offset="1" stop-color="#2b2329" /></linearGradient>
+                    <linearGradient id="cy" x1="1" y1="0" x2=".2" y2="1"><stop stop-color="#e9dd63" /><stop offset=".6" stop-color="#a59b3f" /><stop offset="1" stop-color="#5a5526" /></linearGradient>
+                    <linearGradient id="cn" x2="0" y2="1"><stop offset=".3" stop-color="#0c0a0c" stop-opacity="0" /><stop offset="1" stop-color="#0c0a0c" stop-opacity=".94" /></linearGradient>
+                  </defs>
+                  <path fill="url(#cr)" d="M0 0h305v233H0Z" />
+                  <text x="152" y="29" text-anchor="middle">CIELITO LINDO</text>
+                  <rect x="29" y="37" width="248" height="190" rx="13" fill="url(#cy)" />
+                  <circle cx="196" cy="92" r="27" fill="#f6eea0" />
+                  <path fill="#6f6a2c" d="M29 140l38-34 26 20 41-42 40 38 27-18 36 30 40-22v115H29Z" />
+                  <path fill="#33301a" d="M29 176l48-30 40 22 52-34 44 34 64-24v83H29Z" />
+                  <path fill="url(#cn)" d="M0 0h305v233H0Z" />
+                </svg>
+                <p class="suena">{t.ahora} <span>· {t.tabMusica}</span></p>
+                <button type="button" class="ver" data-letra aria-pressed="true"><Icono n="letra" />{t.verLetra}</button>
+                <p class="versos" aria-hidden="true">{t.letra.map((l) => <span>{l}</span>)}</p>
+                <p class="tema"><strong>{t.cancion}</strong><small>{t.artista}</small></p>
+                <p class="avance" aria-hidden="true"><time data-va>1:13</time><span><svg preserveAspectRatio="none"><path d={`M-18 5 ${Array.from({ length: 60 }, (_, i) => `q2.250 ${i % 2 ? 6 : -6} 4.500 0`).join(' ')}`} /></svg></span><time data-falta>-1:44</time></p>
+                <div class="mando">
+                  <Icono n="azar" />
+                  <button type="button" data-verso="-1" aria-label={t.antes}><Icono n="anterior" /></button>
+                  <button type="button" data-toca aria-label={t.pausa}><Icono n="pausa" /><Icono n="play" /></button>
+                  <button type="button" data-verso="1" aria-label={t.despues}><Icono n="siguiente" /></button>
+                  <Icono n="repetir" />
+                </div>
+              </div>
+
+              <div class="atajos">
+                <div class="teclas">
+                  {teclas.map(([n, c, d], i) => {
+                    const dentro = [<i style={`color:${c}`}><svg viewBox="-1.02 -1.02 2.04 2.04" aria-hidden="true"><path d={d} /></svg><Icono n={n} /></i>, <span>{t.teclas[i]}</span>]
+                    return i < 2 ? <button type="button" data-tecla={n} aria-pressed="false" style={`--c:${c}`}>{dentro}</button> : <p>{dentro}</p>
+                  })}
+                </div>
+                <div class="formas">
+                  {formas.map(([n, c, d], i) => {
+                    const dentro = [<i style={`color:${c}`}><svg viewBox="-1.02 -1.02 2.04 2.04" aria-hidden="true"><path d={d} /></svg><Icono n={n} /></i>, <span>{t.formas[i]}</span>]
+                    const va = n === 'microfono' ? 'hablar' : n === 'galleta' ? 'fortuna' : ''
+                    return va ? <button type="button" data-ir={va}>{dentro}</button> : <p>{dentro}</p>
+                  })}
+                </div>
+                <div class="abajo" aria-hidden="true"><i style="background:#127d4f"><Icono n="telefono" /></i><i style="background:#3f51c1"><Icono n="mensaje" /></i><i style="background:#a53b56"><Icono n="notas" /></i><b><Icono n="lapiz" />{t.editar}</b></div>
+              </div>
+            </div>
+
+            <div class="cosa audifonos">
+              <svg class="estuche" viewBox="0 0 53 58" aria-hidden="true"><path fill="#fff" d="M3 11a8 8 0 0 1 9-8v17H7a4 4 0 0 1-4-4ZM50 11a8 8 0 0 0-9-8v17h5a4 4 0 0 0 4-4Z" /><path fill="#eae4da" d="M0 28h53v9a20 20 0 0 1-20 20H20A20 20 0 0 1 0 37Z" /><rect y="16" width="53" height="15" rx="7" fill="#cfc7bb" /><circle cx="26.500" cy="39" r="2.200" fill="#10c986" /></svg>
+              <div><p>{t.buds}</p>
+                <ul>{t.cargas.map(([n, v]) => <li><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12.500" /><circle cx="15" cy="15" r="12.500" pathLength="100" style={`--v:${v};stroke:${v < 50 ? '#f69a33' : '#10c986'}`} /></svg><span>{n}</span><b>{v} %</b></li>)}</ul>
+              </div>
+            </div>
+
+            <div class="cosa hablar">
+              <i class="oye" aria-hidden="true"><svg viewBox="-1.02 -1.02 2.04 2.04"><path d={sol} /></svg><Icono n="microfono" /></i>
+              <p data-dicta role="status">{t.dictado}</p>
+              <button type="button" data-ir="reposo" aria-label={t.cierra}><Icono n="cerrar" /></button>
+            </div>
           </div>
         </div>
-        <div class="boleta" aria-hidden="true">
-          <p><span>{t.boletaFila}</span><span>{p.name}</span></p>
-          <p><span>{t.total}</span><b>{t.gratis}</b></p>
-          <p class="nota">{t.boletaNota}</p>
+
+        <div class="ranura" aria-hidden="true"></div>
+        <div class="salida" aria-hidden="true">
+          <div class="papel boleta">
+            <p class="local">{t.recibo.local}</p>
+            <p class="total"><span>{t.recibo.total}</span><b>{t.recibo.monto}</b></p>
+            {t.recibo.filas.map(([a, b]) => <p><span>{a}</span><span>{b}</span></p>)}
+            <svg viewBox="0 0 110 19">{barras.map(([x, w]) => <path d={`M${x} 0h${w}v19h-${w}Z`} />)}</svg>
+            <p class="nota">{t.recibo.nota}</p>
+          </div>
+          <div class="papel fortuna"><p>{t.fortuna}</p><small>{t.suerte} <b>07 19 42</b> · {t.dia}</small></div>
         </div>
-        <p class="grande" aria-hidden="true">9:41</p>
+        <p class="hora" aria-hidden="true"><b>9:41</b><Icono n="wifi" /><span>84</span><i></i></p>
+        <i class="lente" aria-hidden="true"></i>
       </div>
     </div>
   </div>
@@ -63,55 +158,206 @@ const fotos = [{ src: p.shot, caption: p.shotNote ?? p.name }, ...(p.gallery ?? 
 </section>
 <style>
   .sala { transition: background-color .6s; overflow: clip; }
-  .dos { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 3rem clamp(2rem, 6vw, 7rem); align-items: center; }
+  .dos { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: 3rem clamp(2rem, 6vw, 7rem); align-items: center; }
   h2 { max-width: 8em; }
   .lede { margin-top: 1.8rem; }
   .prueba { margin: 2.6rem 0; }
-  .prueba .fila { margin: 1rem 0; }
+  .prueba .fila { margin: 1rem 0; gap: .6rem; }
   .final { margin-bottom: 1rem; }
-  .celu { justify-self: center; width: min(100%, 23.5rem); padding: 11px; border-radius: 3.4rem; background: #0a0a0b; box-shadow: 0 40px 70px -20px #1d0e5080; }
-  .cara { position: relative; aspect-ratio: 9 / 18.500; border-radius: 2.8rem; overflow: clip; color: #f4f1ea; background: radial-gradient(90% 50% at 85% 25%, #1f6a5c, #0000), radial-gradient(90% 45% at 10% 62%, #8a3d2c, #0000), radial-gradient(90% 40% at 60% 100%, #29407c, #0000), #0e0f14; }
-  .hora { display: flex; justify-content: space-between; padding: .95rem 1.6rem; font-weight: 600; font-size: .85rem; }
-  .grande { position: absolute; left: 0; right: 0; bottom: 14%; text-align: center; font: 800 5.4rem/1 var(--titular); }
-  .isla { position: absolute; z-index: 2; top: .5rem; left: 50%; width: 9rem; height: 2.3rem; transform: translateX(-50%); border-radius: 1.9rem; background: #000; overflow: clip; transition: width var(--normal), height var(--normal), border-radius var(--normal); }
-  .isla[data-estado='permiso'] { width: 95%; height: 14.6rem; }
-  .isla[data-estado='musica'] { width: 95%; height: 16.4rem; }
-  .isla[data-estado='boleta'] { width: 13rem; }
-  .lente { position: absolute; top: .72rem; left: 50%; width: .85rem; height: .85rem; margin-left: -.42rem; border-radius: 50%; background: #15161c; box-shadow: inset 0 0 0 2px #23252f; }
-  .cosa { position: absolute; inset: 2.5rem 1rem 1rem; display: flex; flex-direction: column; opacity: 0; visibility: hidden; transform: scale(.94); transition: opacity .15s, visibility .15s, transform var(--normal); }
-  [data-estado='permiso'] .permiso, [data-estado='musica'] .musica { opacity: 1; visibility: visible; transform: none; transition-delay: .1s; }
-  .quien { display: flex; justify-content: space-between; align-items: center; font-size: .85rem; color: #c9c5bb; }
-  .quien b { padding: .2rem .65rem; border-radius: 1rem; background: #4a3210; color: #ffbf66; font-weight: 600; }
-  .pide { margin: .45rem 0; font-weight: 620; }
-  .permiso code { padding: .55rem .8rem; border-radius: .75rem; background: #1d1c1a; font-size: .85rem; }
-  .par { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: auto; }
-  .isla .b { min-height: 2.75rem; padding: .3rem .8rem; background: #2a2823; }
-  .isla .b[data-permiso='si'], .isla [data-toca] { background: #ff9f2e; color: #241300; }
-  .isla :focus-visible { outline-color: #ffbf66; }
-  .letra-c { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .15rem; text-align: center; font-weight: 550; color: #8d8a83; }
-  .letra-c span { transition: color .3s, font-size var(--normal); font-size: .92rem; }
-  .letra-c span.va { color: #fff; font-size: 1.22rem; font-weight: 700; }
-  .pista { display: flex; justify-content: space-between; align-items: center; }
-  .pista small { display: block; color: #c9c5bb; font-size: .85rem; }
-  .isla [data-toca] { width: 3.2rem; min-height: 3.2rem; padding: 0; border-radius: 1.05rem; }
+
+  /* ── El celular ── */
+  .celu { justify-self: center; width: min(100%, 27rem); padding: 10px; border-radius: 3.3rem; background: #0a0a0b; box-shadow: inset 0 0 0 2px #34353c, 0 40px 70px -20px #1d0e5080; }
+  .cara { --u: calc(100cqw / 360); --ambar: #f69a33; --alza: #23201c; --hueso2: #ece5da; --gris: #c3bbae; container-type: inline-size; position: relative; aspect-ratio: 360 / 700; border-radius: 2.7rem; overflow: clip; color: var(--hueso2); line-height: 1.2; background: #07090c; user-select: none; -webkit-user-select: none; }
+  .cara :global(svg) { max-width: none; }
+  .casa { position: absolute; inset: 0; background: linear-gradient(#07090c00 42%, #07090cd9 60%, #07090c00 84%), radial-gradient(calc(190 * var(--u)) circle at 86% 13%, #15453f, #133f3a 30%, #0f2f2c 58%, #0b1a1a 82%, #0000), radial-gradient(calc(220 * var(--u)) circle at 12% 45%, #4d2d25, #432721 36%, #2a1a18 64%, #120e10 86%, #0000), radial-gradient(calc(210 * var(--u)) circle at 88% 92%, #1b2643, #141c31 45%, #0c111c 78%, #0000); }
+  .fecha { position: absolute; left: calc(24 * var(--u)); top: calc(66 * var(--u)); font: 600 calc(15.5 * var(--u))/1.2 var(--texto); }
+  .clima { position: absolute; left: calc(24 * var(--u)); top: calc(87 * var(--u)); display: flex; align-items: center; gap: calc(5 * var(--u)); font-size: calc(12 * var(--u)); color: var(--gris); }
+  .clima :global(svg) { width: calc(12 * var(--u)); }
+  .muelle { position: absolute; left: calc(35 * var(--u)); right: calc(35 * var(--u)); bottom: calc(13 * var(--u)); display: flex; justify-content: space-between; }
+  .muelle i { display: grid; place-items: center; width: calc(50 * var(--u)); height: calc(50 * var(--u)); border-radius: calc(16 * var(--u)); color: #0b0d0e; }
+  .muelle :global(svg) { width: calc(22 * var(--u)); }
+  .gesto { position: absolute; left: 50%; bottom: calc(5 * var(--u)); width: calc(74 * var(--u)); height: calc(3.5 * var(--u)); margin-left: calc(-37 * var(--u)); border-radius: 9px; background: #d9d6d0; }
+  .titular { position: absolute; left: calc(28 * var(--u)); right: calc(14 * var(--u)); top: calc(422 * var(--u)); font: 720 calc(28.500 * var(--u))/1.13 var(--titular); letter-spacing: -.012em; text-wrap: balance; }
+  .hora { position: absolute; z-index: 1; inset: 0 0 auto; height: calc(30 * var(--u)); display: flex; align-items: center; gap: calc(5 * var(--u)); padding: 0 calc(32 * var(--u)); font: 500 calc(11.5 * var(--u))/1 var(--texto); pointer-events: none; }
+  .hora b { margin-right: auto; font-size: calc(12.5 * var(--u)); font-weight: 640; }
+  .hora :global(svg) { width: calc(13 * var(--u)); }
+  .hora i { width: calc(18 * var(--u)); height: calc(9.5 * var(--u)); padding: calc(1.6 * var(--u)); border: calc(1 * var(--u)) solid; border-radius: calc(3 * var(--u)); }
+  .hora i::before { content: ''; display: block; width: 78%; height: 100%; border-radius: calc(1 * var(--u)); background: currentColor; }
+  /* En la isla abierta la hora se ve sobre el negro; en un aviso la isla la tapa */
+  .isla:is([data-estado='musica'], [data-estado='atajos'], [data-estado='boleta'], [data-estado='fortuna']) ~ .hora { z-index: 5; }
+  .lente { position: absolute; z-index: 6; top: calc(9 * var(--u)); left: 50%; width: calc(12 * var(--u)); height: calc(12 * var(--u)); margin-left: calc(-6 * var(--u)); border-radius: 50%; background: radial-gradient(#0a0b0e 40%, #1b1c21 44%, #101114 72%); }
+
+  /* ── La isla: cuelga del borde con dos orejas cóncavas ── */
+  .isla { --oreja: calc(12 * var(--u)); position: absolute; z-index: 2; top: 0; left: 50%; width: calc(var(--w) * var(--u)); height: calc(var(--h) * var(--u)); transform: translateX(-50%); --w: 118; --h: 29; --r: 13; transition: width var(--normal), height var(--normal); }
+  .isla::before, .isla::after { content: ''; position: absolute; top: 0; width: var(--oreja); height: var(--oreja); background: radial-gradient(circle at 0 100%, #0000 calc(var(--oreja) - .6px), #000 var(--oreja)); }
+  .isla::before { right: calc(100% - .5px); }
+  .isla::after { left: calc(100% - .5px); transform: scaleX(-1); }
+  .cuerpo { position: absolute; inset: 0; border-radius: 0 0 calc(var(--r) * var(--u)) calc(var(--r) * var(--u)); background: #000; overflow: clip; transition: border-radius var(--normal); }
+  .isla[data-estado='permiso'] { --w: 277; --h: 157; --r: 28; }
+  .isla[data-estado='musica'] { --w: 333; --h: 343; --r: 41; }
+  .isla[data-estado='atajos'] { --w: 333; --h: 351; --r: 41; }
+  .isla[data-estado='boleta'], .isla[data-estado='fortuna'] { --w: 214; }
+  .isla[data-estado='audifonos'] { --w: 277; --h: 121; --r: 28; }
+  .isla[data-estado='hablar'] { --w: 333; --h: 274; --r: 41; }
+  .cosa { position: absolute; top: 0; left: 50%; opacity: 0; visibility: hidden; transform: translateX(-50%) scale(.95); transform-origin: 50% 0; transition: opacity .14s, visibility .14s, transform var(--normal); }
+  [data-estado='permiso'] .permiso, [data-estado='musica'] .abierta, [data-estado='atajos'] .abierta, [data-estado='audifonos'] .audifonos, [data-estado='hablar'] .hablar { opacity: 1; visibility: visible; transform: translateX(-50%); transition-delay: .09s; }
+  .isla button { position: relative; color: inherit; touch-action: manipulation; }
+  .isla :focus-visible { outline: 2px solid #ffd08a; outline-offset: 2px; }
+
+  /* Permiso */
+  .permiso { width: calc(253.5 * var(--u)); padding-top: calc(33 * var(--u)); }
+  .quien { display: flex; align-items: center; gap: calc(6 * var(--u)); height: calc(17.500 * var(--u)); font-size: calc(11 * var(--u)); color: var(--gris); }
+  .quien :global(svg) { width: calc(15 * var(--u)); }
+  .quien b { display: flex; align-items: center; gap: calc(4 * var(--u)); height: 100%; margin-left: auto; padding: 0 calc(7 * var(--u)); border-radius: 99px; background: #3a2912; color: var(--ambar); font-size: calc(10.5 * var(--u)); font-weight: 600; }
+  .quien b::before { content: ''; width: calc(6 * var(--u)); height: calc(6 * var(--u)); border-radius: 50%; background: currentColor; }
+  .pide { height: calc(29.500 * var(--u)); padding-top: calc(7 * var(--u)); font-size: calc(14 * var(--u)); font-weight: 520; white-space: nowrap; }
+  .permiso code { display: flex; align-items: center; gap: .5em; height: calc(29.500 * var(--u)); padding: 0 calc(9.5 * var(--u)); border-radius: calc(11 * var(--u)); background: var(--alza); font-size: calc(11.5 * var(--u)); }
+  .par { display: grid; grid-template-columns: repeat(3, 1fr); gap: calc(7 * var(--u)); margin-top: calc(7.5 * var(--u)); }
+  .par button { height: calc(35 * var(--u)); border-radius: calc(17.500 * var(--u)); background: var(--alza); font: 620 calc(11.5 * var(--u))/1 var(--texto); transition: border-radius var(--rapido), opacity .2s; }
+  .par button::after { content: ''; position: absolute; inset: -4px 0 -5px; }
+  .par button:active { border-radius: calc(9 * var(--u)); }
+  .par [data-permiso='siempre'] { color: var(--ambar); }
+  .par [data-permiso='si'] { background: var(--ambar); color: #221300; }
+  .par[data-lista] { opacity: .35; pointer-events: none; }
+
+  /* Isla abierta */
+  .abierta { width: calc(305.5 * var(--u)); padding-top: calc(43.500 * var(--u)); }
+  .tapas { display: flex; justify-content: space-between; height: calc(38.500 * var(--u)); }
+  .tapa { display: flex; align-items: center; justify-content: center; width: calc(37.500 * var(--u)); border-radius: calc(12 * var(--u)); background: var(--alza); transition: width var(--normal), border-radius var(--normal), background-color .2s; overflow: clip; }
+  .tapa :global(svg) { flex: none; width: calc(14.500 * var(--u)); }
+  .tapa span { width: 0; font: 640 calc(12.500 * var(--u))/1 var(--texto); white-space: nowrap; opacity: 0; transition: width var(--normal), opacity .15s; }
+  [data-estado='musica'] .t-musica, [data-estado='atajos'] .t-atajos { width: calc(97 * var(--u)); border-radius: calc(19.250 * var(--u)); background: #523a0d; color: #ffdda6; }
+  [data-estado='musica'] .t-musica span, [data-estado='atajos'] .t-atajos span { width: calc(52 * var(--u)); padding-left: calc(6 * var(--u)); opacity: 1; }
+  .t-atajos:lang(en) span { font-size: calc(10.800 * var(--u)); }
+  .tapa-atic { position: relative; display: grid; place-items: center; width: calc(38.500 * var(--u)); color: #ffdda6; }
+  .tapa-atic > :global(*) { grid-area: 1 / 1; }
+  .tapa-atic path { fill: #523a0d; }
+  .tapa-atic :global(.i) { width: calc(17 * var(--u)); }
+  .musica, .atajos { position: absolute; left: 0; right: 0; opacity: 0; visibility: hidden; transition: opacity .15s, visibility .15s; }
+  [data-estado='musica'] .musica, [data-estado='atajos'] .atajos { opacity: 1; visibility: visible; }
+
+  /* Música */
+  .musica { top: calc(93.500 * var(--u)); height: calc(233 * var(--u)); border-radius: calc(19 * var(--u)); overflow: clip; color: #fff; }
+  .caratula { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .caratula text { font: 900 31px var(--titular); fill: #d9d2cf; }
+  .musica > p, .ver { position: absolute; left: calc(12 * var(--u)); }
+  .suena { top: calc(14 * var(--u)); font-size: calc(11.500 * var(--u)); font-weight: 560; text-shadow: 0 0 6px #6d0c14, 0 0 6px #6d0c14; }
+  .suena span { color: #ffffffb8; font-weight: 450; }
+  .musica .ver { position: absolute; left: auto; right: calc(12 * var(--u)); top: calc(11 * var(--u)); display: flex; align-items: center; gap: calc(4 * var(--u)); height: calc(22.500 * var(--u)); padding: 0 calc(8 * var(--u)); border-radius: 99px; background: #ffffff38; font: 640 calc(11 * var(--u))/1 var(--texto); }
+  .ver::after { content: ''; position: absolute; inset: -10px -4px; }
+  .musica .ver[aria-pressed='true'] { background: #fff; color: #17130f; }
+  .ver :global(svg) { width: calc(12 * var(--u)); }
+  .versos { top: calc(50 * var(--u)); right: calc(12 * var(--u)); height: calc(48 * var(--u)); overflow: clip; font: 720 calc(16.500 * var(--u))/calc(28 * var(--u)) var(--texto); white-space: nowrap; -webkit-mask: linear-gradient(#000 70%, #0000); mask: linear-gradient(#000 70%, #0000); transition: opacity .25s; }
+  .versos span { display: block; opacity: .5; transform: translateY(calc(var(--verso, 0) * -100%)); transition: transform var(--lento), opacity .3s; text-shadow: 0 1px 8px #0006; }
+  .versos .va { opacity: 1; }
+  .ver[aria-pressed='false'] ~ .versos { opacity: 0; }
+  .tema { top: calc(109 * var(--u)); }
+  .tema strong { display: block; font: 760 calc(18.500 * var(--u))/1.2 var(--texto); }
+  .tema small { font-size: calc(12 * var(--u)); color: #ffffffc4; }
+  .musica .avance { top: calc(154 * var(--u)); right: calc(12 * var(--u)); display: flex; align-items: center; gap: calc(7 * var(--u)); font-size: calc(9.200 * var(--u)); color: #ffffffc4; font-variant-numeric: tabular-nums; }
+  .avance > span { flex: 1; height: calc(10 * var(--u)); background: linear-gradient(#ffffff3d, #ffffff3d) 0 50% / 100% calc(2 * var(--u)) no-repeat; }
+  .avance svg { display: block; width: var(--va, 41%); height: 100%; overflow: clip; }
+  .avance path { fill: none; stroke: var(--ambar); stroke-width: 2.400; stroke-linecap: round; animation: corre 1s linear infinite; }
+  .isla:not([data-estado='musica']) .avance path, .parada .avance path { animation-play-state: paused; }
+  @keyframes corre { to { transform: translateX(9px); } }
+  .mando { position: absolute; left: calc(33 * var(--u)); right: calc(33 * var(--u)); bottom: calc(5 * var(--u)); display: flex; align-items: center; justify-content: space-between; color: #fff; }
+  .mando :global(svg) { width: calc(14 * var(--u)); }
+  .mando > :global(svg) { opacity: .8; }
+  .mando button { display: grid; place-items: center; width: calc(40 * var(--u)); height: calc(44 * var(--u)); }
+  .mando [data-toca] { width: calc(55.500 * var(--u)); height: calc(55.500 * var(--u)); border-radius: calc(18 * var(--u)); background: var(--ambar); color: #221300; transition: border-radius var(--rapido); }
+  .mando [data-toca] :global(svg) { width: calc(24 * var(--u)); }
   [data-toca] :global(svg:last-child), .parada [data-toca] :global(svg:first-child) { display: none; }
   .parada [data-toca] :global(svg:last-child) { display: block; }
-  .onda { width: 100%; height: 15px; margin-top: .6rem; }
-  .onda path { fill: none; stroke: #ff9f2e; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-  .musica .onda path { animation: corre 1.2s linear infinite; }
-  .isla:not([data-estado='musica']) .onda path, .parada .onda path { animation-play-state: paused; }
-  @keyframes corre { to { transform: translateX(-25px); } }
-  .boleta { position: absolute; z-index: 1; top: 2.4rem; left: 50%; width: 11rem; padding: 1.5rem 1rem 1.6rem; background: #fffdf6; color: #1b1a17; font: 500 .82rem/1.7 var(--codigo); transform: translate(-50%, -135%); clip-path: polygon(0 0, 100% 0, 100% calc(100% - 7px), 94% 100%, 88% calc(100% - 7px), 82% 100%, 76% calc(100% - 7px), 70% 100%, 64% calc(100% - 7px), 58% 100%, 52% calc(100% - 7px), 46% 100%, 40% calc(100% - 7px), 34% 100%, 28% calc(100% - 7px), 22% 100%, 16% calc(100% - 7px), 10% 100%, 4% calc(100% - 7px), 0 100%); }
-  .boleta p { display: flex; justify-content: space-between; gap: .6rem; }
-  .boleta p span:last-child { text-align: right; line-height: 1.3; padding-top: .2rem; }
-  .boleta b { font-size: 1.1rem; }
-  .boleta .nota { justify-content: center; margin-top: .4rem; font-size: .7rem; }
-  [data-estado='boleta'] + .boleta { transform: translate(-50%, 0) rotate(-1.500deg); transition: transform 1.5s steps(14); }
+  .parada .mando [data-toca] { border-radius: 50%; }
+
+  /* Atajos */
+  .atajos { top: calc(94 * var(--u)); }
+  .atajos i { position: relative; display: grid; place-items: center; }
+  .atajos i > :global(*) { grid-area: 1 / 1; }
+  .teclas path, .formas path { fill: currentColor; }
+  .teclas i :global(.i), .formas i :global(.i) { color: #15100c; }
+  .teclas i :global(.i path), .teclas i :global(.i circle), .formas i :global(.i path), .formas i :global(.i circle) { fill: none; }
+  .teclas { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(7 * var(--u)); }
+  .teclas > * { display: flex; align-items: center; gap: calc(3 * var(--u)); min-width: 0; height: calc(41.500 * var(--u)); padding-left: calc(4.500 * var(--u)); border-radius: 99px; background: var(--alza); overflow: clip; font: 540 calc(8.400 * var(--u))/1 var(--texto); white-space: nowrap; transition: background-color .25s, border-radius var(--rapido); }
+  .teclas i { flex: none; width: calc(21.500 * var(--u)); transition: transform var(--lento); }
+  .teclas i :global(.i) { width: calc(11 * var(--u)); }
+  .teclas [aria-pressed='true'] { background: color-mix(in oklab, var(--c) 30%, #0c0f0e); }
+  .teclas [aria-pressed='true'] i { transform: rotate(45deg); }
+  .formas { display: grid; grid-template-columns: repeat(5, 1fr); row-gap: calc(8 * var(--u)); margin: calc(13.500 * var(--u)) 0 0; }
+  .formas > * { display: grid; justify-items: center; gap: calc(4 * var(--u)); font: 480 calc(10 * var(--u))/1.25 var(--texto); color: var(--gris); white-space: nowrap; }
+  .formas i { width: calc(48.500 * var(--u)); height: calc(48.500 * var(--u)); transition: transform var(--rapido); }
+  .formas i > :global(svg:first-child) { width: 100%; }
+  .formas i :global(.i) { width: calc(20 * var(--u)); }
+  .formas button:hover i { transform: rotate(18deg) scale(1.06); }
+  .formas button:active i { transform: scale(.88); }
+  .abajo { display: flex; align-items: center; gap: calc(7 * var(--u)); margin-top: calc(10 * var(--u)); }
+  .abajo i { width: calc(38.500 * var(--u)); height: calc(38.500 * var(--u)); border-radius: calc(12.500 * var(--u)); color: #fff; }
+  .abajo :global(svg) { width: calc(17 * var(--u)); }
+  .abajo b { display: flex; align-items: center; gap: calc(5 * var(--u)); height: calc(32.500 * var(--u)); margin-left: auto; padding: 0 calc(10.500 * var(--u)); border-radius: 99px; background: var(--alza); font-size: calc(10.500 * var(--u)); font-weight: 520; }
+  .abajo b :global(svg) { width: calc(11 * var(--u)); }
+
+  /* Audífonos */
+  .audifonos { display: flex; gap: calc(23 * var(--u)); width: calc(277 * var(--u)); padding: calc(36 * var(--u)) 0 0 calc(24.500 * var(--u)); }
+  .estuche { width: calc(53 * var(--u)); height: calc(58 * var(--u)); margin-top: calc(3 * var(--u)); }
+  .audifonos p { font-size: calc(12.500 * var(--u)); font-weight: 620; }
+  .audifonos ul { display: flex; gap: calc(8 * var(--u)); margin: calc(6 * var(--u)) 0 0 calc(-3 * var(--u)); }
+  .audifonos li { display: grid; justify-items: center; width: calc(36.500 * var(--u)); font-size: calc(9.500 * var(--u)); color: var(--gris); }
+  .audifonos li b { font-size: calc(10.500 * var(--u)); font-weight: 640; color: var(--hueso2); }
+  .audifonos li :global(svg) { width: calc(30 * var(--u)); transform: rotate(-90deg); }
+  .audifonos circle:not([fill]) { fill: none; stroke: #2a2724; stroke-width: 2.800; stroke-linecap: round; }
+  .audifonos circle[pathLength] { stroke-dasharray: 0 100; }
+  [data-estado='audifonos'] .audifonos circle[pathLength] { stroke-dasharray: var(--v) 100; transition: stroke-dasharray 1.1s .25s cubic-bezier(.2, .8, .2, 1); }
+
+  /* Hablarle */
+  .hablar { display: grid; justify-items: center; width: calc(300 * var(--u)); }
+  .oye { display: grid; place-items: center; width: calc(62 * var(--u)); height: calc(62 * var(--u)); margin-top: calc(57.500 * var(--u)); border-radius: 50%; color: var(--ambar); box-shadow: 0 0 0 calc(5 * var(--u)) #5d3b14, 0 0 0 calc(14 * var(--u)) #1d1206; background: #5d3b14; }
+  .oye > :global(*) { grid-area: 1 / 1; }
+  .oye path { fill: currentColor; }
+  .oye svg:first-child { width: 100%; }
+  .oye :global(.i) { width: calc(27 * var(--u)); color: #221300; }
+  .oye :global(.i path) { fill: none; }
+  [data-estado='hablar'] .oye { animation: late 1.5s ease-in-out infinite; }
+  @keyframes late { 50% { box-shadow: 0 0 0 calc(9 * var(--u)) #5d3b14, 0 0 0 calc(20 * var(--u)) #1d1206; } }
+  .hablar p { height: calc(24 * var(--u)); margin: calc(69 * var(--u)) 0 calc(3 * var(--u)); font-size: calc(15 * var(--u)); font-weight: 520; }
+  .hablar button { display: grid; place-items: center; width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%; background: var(--alza); }
+  .hablar button::after { content: ''; position: absolute; inset: -4px; }
+  .hablar button :global(svg) { width: calc(15 * var(--u)); }
+  .aro { position: absolute; inset: 0; opacity: 0; transition: opacity .4s; }
+  .aro i { position: absolute; inset: 0; border-radius: 2.7rem; padding: calc(3 * var(--u)); background: conic-gradient(from 20deg, #3fc392, #ff6a4d 32%, #ff5fae 50%, #c65fe0 68%, #55a8ec 88%, #3fc392); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+  .aro i:first-child { padding: calc(13 * var(--u)); opacity: .55; filter: blur(calc(6 * var(--u))); }
+  .cara:has([data-estado='hablar']) .aro { opacity: 1; }
+
+  /* Lo que sale impreso por la ranura */
+  .ranura { position: absolute; z-index: 3; top: calc(12 * var(--u)); left: 50%; width: calc(165 * var(--u)); height: calc(4.500 * var(--u)); transform: translateX(-50%) scaleX(.2); border-radius: 9px; background: #050505; box-shadow: inset 0 0 0 calc(1 * var(--u)) #2a2a2c; opacity: 0; transition: transform var(--normal), opacity .15s; }
+  .isla:is([data-estado='boleta'], [data-estado='fortuna']) ~ .ranura { opacity: 1; transform: translateX(-50%); }
+  .isla[data-estado='fortuna'] ~ .ranura { width: calc(182 * var(--u)); }
+  .salida { position: absolute; z-index: 4; top: calc(14.500 * var(--u)); left: 50%; width: calc(200 * var(--u)); height: calc(170 * var(--u)); margin-left: calc(-100 * var(--u)); overflow: clip; overflow-clip-margin: 0; pointer-events: none; }
+  .papel { position: absolute; top: 0; left: 50%; transform: translate(-50%, -104%); color: #1b1a17; }
+  .boleta { width: calc(156 * var(--u)); height: calc(143 * var(--u)); padding: 0 calc(9 * var(--u)); background: linear-gradient(#0004, #0000 calc(9 * var(--u))), #f0eee5; font: 500 calc(7.800 * var(--u))/calc(12.500 * var(--u)) var(--codigo); -webkit-mask: conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 50% 100% / calc(6.500 * var(--u)) calc(4.500 * var(--u)) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 4.500 * var(--u) + 1px) no-repeat; mask: conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) 50% 100% / calc(6.500 * var(--u)) calc(4.500 * var(--u)) repeat-x, linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 4.500 * var(--u) + 1px) no-repeat; }
+  .boleta p { display: flex; justify-content: space-between; }
+  .boleta .local { justify-content: center; height: calc(9.500 * var(--u)); line-height: calc(6 * var(--u)); font-weight: 700; border-bottom: 1px dashed #8a847a; }
+  .boleta .total { align-items: center; height: calc(30 * var(--u)); margin-bottom: calc(6 * var(--u)); font-size: calc(8.700 * var(--u)); border-bottom: 1px dashed #8a847a; }
+  .boleta .total b { font-size: calc(14.500 * var(--u)); }
+  .boleta svg { display: block; width: calc(109 * var(--u)); height: calc(19 * var(--u)); margin: calc(6 * var(--u)) auto 0; padding: 0; }
+  .boleta p + svg { box-sizing: content-box; padding-top: calc(6 * var(--u)); }
+  .boleta .nota { justify-content: center; font-size: calc(7 * var(--u)); line-height: calc(14 * var(--u)); color: #6d675d; }
+  .fortuna { width: calc(176 * var(--u)); padding: calc(14 * var(--u)) calc(14 * var(--u)) calc(9 * var(--u)); background: #fdfbf4; text-align: center; font: italic calc(12.500 * var(--u))/1.35 Georgia, 'Times New Roman', serif; }
+  .fortuna small { display: block; margin-top: calc(8 * var(--u)); font: 500 calc(7.500 * var(--u))/1.4 var(--codigo); letter-spacing: .08em; color: #a13a3f; }
+  .fortuna b { font-size: calc(9 * var(--u)); letter-spacing: 0; color: #a80d17; }
+  [data-estado='boleta'] ~ .salida .boleta { transform: translate(-50%, 0); transition: transform 1.7s .25s steps(17); }
+  [data-estado='fortuna'] ~ .salida .fortuna { transform: translate(-50%, 0) rotate(-2deg); transition: transform .9s .25s cubic-bezier(.2, .8, .2, 1); }
+
+  /* La linterna alumbra la sala */
+  .celu { position: relative; }
+  .celu::before { content: ''; position: absolute; z-index: -1; left: 50%; bottom: 60%; width: 60rem; height: 44rem; transform: translateX(-50%); background: radial-gradient(50% 100% at 50% 100%, #fffbe0e6, #fff6c800 72%); clip-path: polygon(46% 100%, 54% 100%, 92% 0, 8% 0); opacity: 0; transition: opacity .25s; pointer-events: none; }
+  .linterna .celu::before { opacity: 1; }
+  :global([data-theme='dark']) .linterna .celu::before { opacity: .55; }
+
   .tira { display: flex; gap: 1.1rem; margin: var(--aire) calc(var(--margen) * -1) 0; padding: 4px var(--margen) 1rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--margen); scrollbar-width: thin; }
   .tira li { flex: none; width: 15.500rem; scroll-snap-align: start; }
   .tira :global(img) { border-radius: 1.6rem; }
   .tira figcaption { margin-top: .7rem; font-size: .95rem; line-height: 1.35; color: var(--suave); }
-  @media (max-width: 899px) { .dos { grid-template-columns: minmax(0, 1fr); } .celu { width: min(100%, 20.500rem); } .tira li { width: 13rem; } }
+  @media (max-width: 899px) { .dos { grid-template-columns: minmax(0, 1fr); } .tira li { width: 13rem; } }
 </style>
 <script>
   import '../../scripts/android'

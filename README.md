@@ -98,8 +98,14 @@ La estación parte en la que hay en Santiago.
   y de noche. El texto pasa 4.5:1, y el grande, 3:1.
 - **Resortes.** `--rapido`, `--normal` y `--lento` son las curvas de gpui-m3
   escritas como `linear()`; en JS, las resuelve `resorte.ts`.
-- **Demostraciones.** El cursor entre equipos y la isla de Android son de
-  muestra, y la página lo dice.
+- **Demostraciones.** El cursor entre equipos, la isla de Android y las tarjetas
+  de la isla de Vlad son de muestra, y la página lo dice.
+- **Celular de Android.** Está dibujado a escala de las capturas de Play Store:
+  en `Android.astro`, `1 * var(--u)` es 1 dp de un teléfono de 360 dp.
+- **Vidrio de Vlad.** `vidrio-gl.ts` lo dibuja en WebGL2, sin dependencias. La
+  técnica es la de liquidglass.onemorethink.dev; los colores y las muestras, los
+  del sitio de Vlad. Deja de dibujar cuando nadie lo toca y baja la resolución si
+  el equipo no alcanza. Sin WebGL2 o sin JS queda un vidrio de CSS.
 - **Sin formulario de contacto.** El correo abre con el asunto ya escrito. No hay
   nada que guardar ni que validar.
 - **Versión de Atic en el build.** `site.ts` consulta el último release de

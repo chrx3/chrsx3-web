@@ -233,7 +233,7 @@ Cada producto trae su sala. De noche se usa la misma clave con el sufijo `-noche
 - **Atic** (`atic-*`): menta de día, verde bosque de noche.
 - **Atic para Android** (`atic-android-*`): lila de día, violeta oscuro de noche. El permiso de demostración puede repintarla con otros tonos.
 - **Pet Float** (`pet-float-*`): naranja de día, café tostado de noche.
-- **Vlad** (`vlad-*`): rojo casi negro. Es la única sala igual de día y de noche.
+- **Vlad** (`vlad-*`): rojo casi negro. Los cuatro colores son los mismos de día y de noche; solo se oscurece la pared del escritorio.
 - **gpui-m3** (`gpui-m3-*`): rosa por omisión. Sus colores se calculan en OKLCH desde un tono (`--semilla`, 350) que el visitante cambia; el encabezado registra el valor inicial. Tiene un quinto color, `gpui-m3-forma`, para la figura.
 - **Halftone Studio** (`halftone-studio-*`): una sola tinta azul sobre papel claro; de noche se invierte a claro sobre azul.
 - **Cuánto Sale** (`cuanto-sale-*`): verde con acento lima, en los dos temas.
@@ -265,7 +265,7 @@ Cada producto trae su sala. De noche se usa la misma clave con el sufijo `-noche
 ### Hierarchy
 - **Display** (880, `clamp(3rem, min(7.6vw, 13.4vh), 8rem)`, 0.97): titular de la portada. Contacto usa casi la misma escala.
 - **Nombre de ficha** (860, `clamp(3.4rem, 11.5vw, 10.5rem)`, 0.88): el nombre del proyecto en su página.
-- **Headline** (860, `clamp(2.6rem, 6.4vw, 6rem)`, 0.98): encabezado de sala. Los nombres cortos crecen: Atic y Vlad llegan a 15rem; Pet Float y Halftone Studio, a 9rem.
+- **Headline** (860, `clamp(2.6rem, 6.4vw, 6rem)`, 0.98): encabezado de sala. Los nombres cortos crecen: Atic llega a 15rem; Pet Float y Halftone Studio, a 9rem. Vlad llega a 34rem, porque sus letras son lo que el vidrio dobla.
 - **Title** (780, `clamp(1.3rem, 1.9vw, 1.7rem)`, 1.12): subtítulos dentro de una sala.
 - **Lede** (480, `clamp(1.15rem, 1.65vw, 1.5rem)`, 1.42): la explicación junto al encabezado, con un máximo de 34em.
 - **Body** (450, 1.0625rem, 1.55): texto corrido; el detalle de una ficha llega a 40em.
@@ -297,12 +297,12 @@ El sistema es plano. La profundidad sale del color de las salas, del negro sobre
 - **Línea interior** (`box-shadow: inset 0 0 0 1.5px var(--linea)`): borde del botón secundario.
 - **Ventana de demostración** (`box-shadow: 0 18px 40px #03122a45`): ventanas dentro de los equipos de Atic.
 - **Celular** (`box-shadow: 0 40px 70px -20px #1d0e5080`): el aparato de Atic para Android.
-- **Vidrio de Vlad** (`box-shadow: inset 0 0 0 1px #ff8a7d38, 0 30px 60px -10px #1a0002a8`): la isla de vidrio, junto con un desenfoque de 22px.
+- **Vidrio de Vlad** (`box-shadow: inset 0 0 0 1px #ffb4ab70, inset 0 -8px 14px -6px #ff4a4a70, inset 12px 0 16px -10px #e0202a, inset -12px 0 16px -10px #e0202a, 0 24px 50px -10px #1a000290`): la isla cuando no hay WebGL2, junto con un desenfoque de 16px. Con WebGL2, la sombra la dibuja el lienzo.
 
 ### Named Rules
 **The Sombra de Objeto Rule.** Solo proyecta sombra lo que representa un objeto: una ventana, un celular o el vidrio de Vlad. La interfaz del sitio queda plana.
 
-**The Vidrio es de Vlad Rule.** El desenfoque de fondo pertenece a Vlad porque su producto es así. Ninguna otra sala lo usa.
+**The Vidrio es de Vlad Rule.** El vidrio pertenece a Vlad porque su producto es así. Ninguna otra sala lo usa. Lo dibuja `vidrio-gl.ts`: dobla lo que tiene detrás solo en el borde, separa los colores en el filo y deja el centro oscuro para leer encima. Sin WebGL2 queda la versión de CSS.
 
 ## Shapes
 
@@ -373,6 +373,6 @@ Un animal de vóxeles, dibujado en canvas 2D, que camina sobre letras y bordes m
 - **Don't** usar la monoespaciada para rótulos, fechas o datos.
 - **Don't** apretar el `letter-spacing` de los encabezados.
 - **Don't** agregar sombras a botones, marcos o fichas.
-- **Don't** llevar el color de una sala a otra; la excepción es la transición entre Pet Float y Vlad, donde la sangre sube sobre el naranja.
+- **Don't** llevar el color de una sala a otra. Entre Pet Float y Vlad el corte es seco: ahí empieza la pantalla del Mac.
 - **Don't** usar librerías de íconos ni caracteres como íconos.
 - **Don't** pedir fuentes ni archivos a otros dominios.
